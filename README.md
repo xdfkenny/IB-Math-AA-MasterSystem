@@ -26,9 +26,9 @@
 
 ```mermaid
 graph LR
-  WEB[index.html · Interactive KaTeX Engine] -->|GitHub Pages| LIVE[xdfkenny.github.io/IB-Math-AA-MasterSystem]
-  TEX[IB_Math_AA_*_Master_Guide.tex] -->|pdflatex / xelatex| PDF[Compiled SL / HL / Combined PDFs]
-  MD[Playbook + 60s Cram Sheet .md] --> STUDY[Offline / Markdown Review]
+  WEB["index.html · Interactive KaTeX Engine"] -->|"GitHub Pages"| LIVE["xdfkenny.github.io/IB-Math-AA-MasterSystem"]
+  TEX["IB_Math_AA_*_Master_Guide.tex"] -->|"pdflatex / xelatex"| PDF["Compiled SL / HL / Combined PDFs"]
+  MD["Playbook + 60s Cram Sheet .md"] --> STUDY["Offline / Markdown Review"]
 ```
 
 ---
