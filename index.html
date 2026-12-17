@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IB Math AA 7/7 Master Engine — v10,000,000</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #12161f;
+    --surface-2: #181e2a;
+    --border: #252e40;
+    --text: #eef2f7;
+    --muted: #8b97ad;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-dim: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.14);
+    --red: #f87171;
+    --red-dim: rgba(248, 113, 113, 0.14);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167, 139, 250, 0.14);
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 13, 18, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #06090f;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 12px; color: var(--muted); }
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .stat-pill strong { color: var(--text); }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+  .tab-btn.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px 64px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card p, .card li { font-size: 13.5px; color: #cbd5e1; }
+  .card ul { padding-left: 18px; margin-top: 8px; }
+  .card li { margin-bottom: 5px; }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    letter-spacing: 0.03em;
+  }
+  .b-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+  .b-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .b-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+  .b-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+  .b-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+
+  .btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #06090f;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #7dd3fc; color: #06090f; }
+  .btn-green { background: var(--green-dim); border-color: rgba(52,211,153,0.4); color: var(--green); }
+  .btn-red { background: var(--red-dim); border-color: rgba(248,113,113,0.4); color: var(--red); }
+
+  /* Breathing Pacer */
+  .breath-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
+  .breath-circle {
+    width: 124px; height: 124px; border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--accent-dim);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    transition: transform 1s ease-in-out, border-color 0.4s;
+  }
+  .breath-phase { font-size: 13px; font-weight: 700; color: var(--text); }
+  .breath-sec { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--accent); }
+
+  textarea {
+    width: 100%; min-height: 110px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: var(--sans); font-size: 13.5px;
+    resize: vertical; margin: 10px 0;
+  }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+  .checklist label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    font-size: 13.5px; color: #cbd5e1;
+  }
+  .checklist label:hover { background: var(--surface-2); }
+  .checklist input { margin-top: 3px; accent-color: var(--green); }
+
+  /* Controls bar */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+  }
+  .search-input {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 9px 14px; border-radius: 8px;
+    font-size: 13.5px; min-width: 260px; flex: 1;
+  }
+  .pill {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); font-size: 12px; font-weight: 600;
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .pill.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(56,189,248,0.4); }
+
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  .meta-row { font-size: 12.5px; margin-top: 8px; color: var(--muted); }
+  .meta-row strong { color: var(--text); }
+  .trap-box {
+    margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+    background: var(--red-dim); border: 1px solid rgba(248,113,113,0.25);
+    font-size: 12.5px; color: #fecaca;
+  }
+  .gdc-box {
+    margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+    background: var(--green-dim); border: 1px solid rgba(52,211,153,0.25);
+    font-size: 12.5px; color: #a7f3d0;
+  }
+
+  /* Radar Drill */
+  .radar-card { max-width: 820px; margin: 0 auto; }
+  .timer-display {
+    font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--accent);
+  }
+  .timer-display.warn { color: var(--amber); }
+  .timer-display.over { color: var(--red); }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 16px; }
+  .opt-btn {
+    text-align: left; padding: 13px 15px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; font-size: 13.5px; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-dim); }
+  .opt-btn.correct { background: var(--green-dim); border-color: var(--green); color: #a7f3d0; }
+  .opt-btn.wrong { background: var(--red-dim); border-color: var(--red); color: #fecaca; }
+
+  /* Paper 2 Accordion */
+  .q-card { margin-bottom: 14px; }
+  .q-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .q-stem { font-size: 14px; color: #e2e8f0; margin-bottom: 10px; }
+  .q-parts { margin: 8px 0 12px 18px; font-size: 13.5px; color: #cbd5e1; }
+  .q-parts li { margin-bottom: 4px; }
+  .q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .reveal-block {
+    display: none; margin-top: 12px; padding: 14px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border); font-size: 13.5px;
+  }
+  .reveal-block.open { display: block; }
+
+  /* Flashcard */
+  .flash-wrap { max-width: 720px; margin: 0 auto; }
+  .flashcard {
+    min-height: 250px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .flashcard:hover { border-color: var(--accent); }
+  .flash-front { font-size: 17px; font-weight: 600; text-align: center; }
+  .flash-back { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border); font-size: 14px; color: #cbd5e1; }
+  .flashcard.flipped .flash-back { display: block; }
+  .flash-controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">IB AA · 7/7</span>
+    <div>
+      <h1>Math AA Master Engine v10,000,000</h1>
+      <p>Units 1–3 · SL/HL Formula Booklet GPS · 195 Kognity Questions · Cognitive Science OS</p>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-pill">Paper 2 Mastered: <strong id="stat-p2">0/20</strong></div>
+    <div class="stat-pill">Radar Avg: <strong id="stat-radar">—</strong></div>
+    <div class="stat-pill">Cards Cleared: <strong id="stat-cards">0/16</strong></div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('reset', this)">1. T-Minus Brain Reset</button>
+  <button class="tab-btn" onclick="switchTab('gps', this)">2. Formula Booklet GPS</button>
+  <button class="tab-btn" onclick="switchTab('radar', this)">3. 5-Sec Interleaved Radar</button>
+  <button class="tab-btn" onclick="switchTab('paper2', this)">4. Paper 2 Walkthrough (Q1–Q20)</button>
+  <button class="tab-btn" onclick="switchTab('cards', this)">5. Non-Booklet & Trap Flashcards</button>
+</nav>
+
+<main>
+  <!-- TAB 1: T-MINUS RESET -->
+  <section id="tab-reset" class="panel active">
+    <h2 class="section-title">Minutes &amp; Seconds Before the Test — Working Memory Unlock</h2>
+    <p class="section-sub">Backed by Park et al. (2014) expressive offloading, Jamieson et al. (2010) arousal reappraisal, and Balban et al. (2023) physiological sigh.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Expressive Worry Dump <span class="badge b-blue">T − 10 MIN</span></h3>
+        <p>Math anxiety steals working memory. Dump every worry here for 60–120 seconds, then hit <strong>Offload &amp; Clear</strong> to free your central executive.</p>
+        <textarea id="worry-box" placeholder="Type whatever is stressing you out about the test (timing, induction, GDC, forgetting formulas)..."></textarea>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" onclick="offloadWorries()">Offload &amp; Clear Worries</button>
+          <span id="worry-status" style="font-size:12.5px; color:var(--green);"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Physiological Sigh Pacer <span class="badge b-green">T − 2 MIN</span></h3>
+        <p>Double inhale through the nose (fill lungs + top off), then one long slow exhale. Lowers acute stress in under 30 seconds.</p>
+        <div class="breath-wrap">
+          <div id="breath-circle" class="breath-circle">
+            <div id="breath-phase" class="breath-phase">Ready</div>
+            <div id="breath-sec" class="breath-sec">0s</div>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" onclick="startBreath()">Start 2-Cycle Reset</button>
+            <button class="btn" onclick="stopBreath()">Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Arousal Reappraisal Script <span class="badge b-purple">T − 5 MIN</span></h3>
+        <p style="margin-bottom:10px;">Do <strong>not</strong> tell yourself to "calm down." Adrenaline for fear and adrenaline for peak focus feel identical—reframe it:</p>
+        <div class="formula-box" style="border-left:3px solid var(--purple); font-style:italic; color:#e9d5ff;">
+          "My racing heart is pumping oxygen to my prefrontal cortex. This energy is my speed and precision fuel. I don't need to memorize the booklet—I know exactly where every formula lives."
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. 5-Minute IB Reading Time Checklist <span class="badge b-amber">T − 0 MIN</span></h3>
+        <div class="checklist">
+          <label><input type="checkbox" /> <span><strong>GDC Mode Check:</strong> Confirm RAD vs DEG, clear old <code>Y1/Y2</code>, check <code>a+bi</code> (HL).</span></label>
+          <label><input type="checkbox" /> <span><strong>Spot "Write down" freebies:</strong> Plan to execute these in &lt;20 seconds each with zero wasted algebra.</span></label>
+          <label><input type="checkbox" /> <span><strong>Circle every "Hence":</strong> Lock in that part (b) MUST reuse part (a).</span></label>
+          <label><input type="checkbox" /> <span><strong>Underline rounding overrides:</strong> Flag "nearest integer", "2 d.p.", "nearest thousand" vs default <strong>3 sf</strong>.</span></label>
+          <label><input type="checkbox" /> <span><strong>Domain &amp; Sign Scan:</strong> Circle domain bounds like $0 \le t \le 70$, "all positive", or $5 - x$ denominators.</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FORMULA BOOKLET GPS -->
+  <section id="tab-gps" class="panel">
+    <h2 class="section-title">Official IB Formula Booklet GPS (SL &amp; HL v1.0) + Red-Alert Vault</h2>
+    <p class="section-sub">Instant page &amp; section coordinates for Units 1–3, plus every critical formula the IB intentionally leaves OUT of the booklet.</p>
+
+    <div class="controls">
+      <input type="text" id="gps-search" class="search-input" placeholder="Search keyword (e.g. asymptote, compound, discriminant, induction, De Moivre)..." oninput="renderGPS()" />
+      <button class="pill active" onclick="setGpsFilter('all', this)">All</button>
+      <button class="pill" onclick="setGpsFilter('SL', this)">SL &amp; HL Booklet</button>
+      <button class="pill" onclick="setGpsFilter('HL', this)">HL Only</button>
+      <button class="pill" onclick="setGpsFilter('NOT', this)">NOT IN BOOKLET</button>
+      <button class="pill" onclick="setGpsFilter('U1', this)">Unit 1</button>
+      <button class="pill" onclick="setGpsFilter('U2', this)">Unit 2</button>
+      <button class="pill" onclick="setGpsFilter('U3', this)">Unit 3</button>
+    </div>
+
+    <div id="gps-grid" class="grid-2"></div>
+  </section>
+
+  <!-- TAB 3: 5-SEC RADAR DRILL -->
+  <section id="tab-radar" class="panel">
+    <h2 class="section-title">5-Second Interleaved Pattern Radar</h2>
+    <p class="section-sub">Based on Taylor &amp; Rohrer (2010): interleaved discrimination nearly doubles math exam scores. Pick the exact Booklet GPS &amp; first move in under 5.0 seconds!</p>
+
+    <div class="card radar-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="badge b-blue" id="radar-progress">Question 1 / 12</span>
+          <span class="badge b-green" id="radar-score" style="margin-left:6px;">Score: 0</span>
+        </div>
+        <div id="radar-timer" class="timer-display">0.0s</div>
+      </div>
+
+      <div id="radar-stem" class="formula-box" style="font-size:15px; line-height:1.6;"></div>
+      <div id="radar-options" class="options-grid"></div>
+      <div id="radar-feedback" class="reveal-block"></div>
+
+      <div style="margin-top:16px; display:flex; gap:10px;">
+        <button class="btn btn-primary" id="radar-next-btn" onclick="nextRadar()" style="display:none;">Next Question →</button>
+        <button class="btn" onclick="initRadar()">Restart Shuffled Drill</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PAPER 2 Q1-Q20 -->
+  <section id="tab-paper2" class="panel">
+    <h2 class="section-title">Exam Style Questions SL Paper 2 — Complete 7/7 Walkthrough (Q1–Q20)</h2>
+    <p class="section-sub">Worked-Example Fading: try the stem first, peek at the Booklet GPS hint if needed, then verify with the Python-checked solution &amp; GDC speed trick.</p>
+
+    <div class="controls">
+      <button class="pill active" onclick="setP2Filter('all', this)">All 20 Questions</button>
+      <button class="pill" onclick="setP2Filter('seq', this)">Sequences &amp; Series</button>
+      <button class="pill" onclick="setP2Filter('fin', this)">Finance &amp; Growth</button>
+      <button class="pill" onclick="setP2Filter('func', this)">Functions &amp; Quadratics</button>
+    </div>
+
+    <div id="p2-list"></div>
+  </section>
+
+  <!-- TAB 5: FLASHCARDS -->
+  <section id="tab-cards" class="panel">
+    <h2 class="section-title">Active Retrieval Flashcards (Spaced Queue)</h2>
+    <p class="section-sub">Click the card to flip. Rate honestly: "Missed" automatically re-queues the card until you nail it cold.</p>
+
+    <div class="flash-wrap">
+      <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-family:var(--mono); font-size:12px; color:var(--muted);">
+        <span id="fc-queue-info">Remaining in queue: 16</span>
+        <span id="fc-tag"></span>
+      </div>
+      <div id="flashcard" class="flashcard" onclick="flipCard()">
+        <div id="fc-front" class="flash-front"></div>
+        <div id="fc-back" class="flash-back"></div>
+      </div>
+      <div class="flash-controls">
+        <button class="btn" onclick="flipCard()">Flip Card</button>
+        <button class="btn btn-red" onclick="rateCard(false)">Missed — Re-queue</button>
+        <button class="btn btn-green" onclick="rateCard(true)">Got It — Mastered ✓</button>
+        <button class="btn" onclick="resetCards()">Reset Deck</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============ DATA ============
+const GPS_ITEMS = [
+  {
+    title: "Arithmetic Sequence (nth term & sum)",
+    loc: "SL/HL p. 2 · 1.2", level: "SL", unit: "U1",
+    formula: "$$u_n = u_1 + (n-1)d \\qquad S_n = \\frac{n}{2}(2u_1 + (n-1)d) = \\frac{n}{2}(u_1 + u_n)$$",
+    triggers: "constant difference, increases by fixed amount each week, arithmetic",
+    gdc: "Use Table (Y1 = u(x) or S(x)) to find the exact integer n for inequalities like u_n > 100 or S_n > 200.",
+    trap: "Using nd instead of (n-1)d, or forgetting to reject negative/non-integer n when solving S_n = k."
+  },
+  {
+    title: "Geometric Sequence & Finite Sum",
+    loc: "SL/HL p. 2 · 1.3", level: "SL", unit: "U1",
+    formula: "$$u_n = u_1 r^{n-1} \\qquad S_n = \\frac{u_1(r^n - 1)}{r - 1} = \\frac{u_1(1 - r^n)}{1 - r},\\; r \\neq 1$$",
+    triggers: "common ratio, percentage increase/decrease each year, geometric",
+    gdc: "2.5% increase means r = 1.025. For r > 1 use (r^n - 1)/(r - 1) to avoid negative denominators.",
+    trap: "Writing r^{n-1} inside S_n instead of r^n, or forgetting ± when solving r^2 = 0.25 (check 'all positive')."
+  },
+  {
+    title: "Infinite Geometric Series",
+    loc: "SL/HL p. 2 · 1.8", level: "SL", unit: "U1",
+    formula: "$$S_\\infty = \\frac{u_1}{1 - r}, \\quad |r| < 1$$",
+    triggers: "sum to infinity, converges, diverges",
+    gdc: "Always verify |r| < 1 explicitly in writing to earn the IB reasoning mark!",
+    trap: "Thinking negative r (like r = -0.6) diverges—it CONVERGES because |-0.6| < 1!"
+  },
+  {
+    title: "Compound Interest",
+    loc: "SL/HL p. 2 · 1.4", level: "SL", unit: "U1",
+    formula: "$$FV = PV \\times \\left(1 + \\frac{r}{100k}\\right)^{kn}$$",
+    triggers: "nominal rate, compounded annually (k=1), half-yearly (k=2), quarterly (k=4), monthly (k=12)",
+    gdc: "Use TVM Solver (PV negative, FV positive, C/Y = k) or Graph Y1 = FV(x) vs Y2 = target.",
+    trap: "Interest earned = FV - PV (not FV!). Also check rounding: nearest integer / 2 d.p. / nearest thousand."
+  },
+  {
+    title: "Exponents & Logarithms",
+    loc: "SL/HL p. 2 · 1.5 & 1.7", level: "SL", unit: "U1",
+    formula: "$$a^x = b \\iff x = \\log_a b \\qquad \\log_a x^m = m\\log_a x$$",
+    triggers: "solve for time t or term n in an exponent",
+    gdc: "On Paper 2, Graph Intersect or nsolve avoids log-sign errors completely.",
+    trap: "Dividing an inequality by ln(r) when 0 < r < 1 FLIPS the inequality sign because ln(r) < 0!"
+  },
+  {
+    title: "Binomial Theorem (n ∈ ℕ)",
+    loc: "SL/HL p. 2 · 1.9", level: "SL", unit: "U1",
+    formula: "$$(a+b)^n = \\sum_{r=0}^{n} \\binom{n}{r} a^{n-r} b^r, \\quad T_{r+1} = \\binom{n}{r} a^{n-r} b^r$$",
+    triggers: "coefficient of x^k, constant term, binomial expansion",
+    gdc: "Use nCr on GDC. Set exponent of x equal to k first to find r, then plug into T_{r+1}.",
+    trap: "Dropping the negative sign on b (e.g. (-2/x)^r carries (-1)^r)."
+  },
+  {
+    title: "Permutations & Generalized Binomial (HL)",
+    loc: "HL p. 3 · 1.10", level: "HL", unit: "U1",
+    formula: "$${}^n P_r = \\frac{n!}{(n-r)!} \\qquad (a+b)^n = a^n\\left(1 + n\\frac{b}{a} + \\frac{n(n-1)}{2!}\\left(\\frac{b}{a}\\right)^2 + \\dots\\right)$$",
+    triggers: "arrangements (order matters), negative or fractional power expansion, interval of convergence",
+    gdc: "Factor out a^n FIRST so the bracket begins with (1 + u)^n. Valid for |b/a| < 1.",
+    trap: "Forgetting to multiply the whole series by a^n at the end."
+  },
+  {
+    title: "Complex Numbers, Polar/Euler & De Moivre (HL)",
+    loc: "HL p. 3 · 1.12–1.14", level: "HL", unit: "U3",
+    formula: "$$z = a+bi = r\\operatorname{cis}\\theta = re^{i\\theta}, \\quad [r\\operatorname{cis}\\theta]^n = r^n\\operatorname{cis}(n\\theta)$$",
+    triggers: "modulus, argument, polar form, Euler form, De Moivre, roots of complex numbers",
+    gdc: "Switch GDC mode to a+bi for instant Paper 2 arithmetic verification.",
+    trap: "Always sketch the Argand quadrant before computing arg(z)! arctan(b/a) alone is wrong in Q2 & Q3."
+  },
+  {
+    title: "Straight Lines & Gradient",
+    loc: "SL/HL p. 3 · 2.1", level: "SL", unit: "U2",
+    formula: "$$y = mx+c \\quad ax+by+d=0 \\quad y-y_1 = m(x-x_1) \\quad m = \\frac{y_2-y_1}{x_2-x_1}$$",
+    triggers: "gradient, equation of line, parallel (m1=m2), perpendicular (m1*m2=-1)",
+    gdc: "Use y - y1 = m(x - x1) for fastest setup, then rearrange if integer form ax+by+d=0 is asked.",
+    trap: "Perpendicular gradient m1*m2 = -1 is NOT in the booklet!"
+  },
+  {
+    title: "Quadratic Axis of Symmetry",
+    loc: "SL/HL p. 3 · 2.6", level: "SL", unit: "U3",
+    formula: "$$f(x) = ax^2 + bx + c \\implies x = -\\frac{b}{2a}$$",
+    triggers: "axis of symmetry, vertex, maximum height, minimum value, range of quadratic",
+    gdc: "If roots p, q are known, x = (p+q)/2 is even faster! Or GDC Graph → Maximum/Minimum.",
+    trap: "Writing '4' instead of the equation 'x = 4' loses the A1 mark!"
+  },
+  {
+    title: "Quadratic Formula & Discriminant",
+    loc: "SL/HL p. 3 · 2.7", level: "SL", unit: "U3",
+    formula: "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad \\Delta = b^2 - 4ac$$",
+    triggers: "two distinct real roots (Δ>0), equal/tangent/one intersection (Δ=0), no real roots (Δ<0)",
+    gdc: "Use PolySmlt2 / Poly Root Finder on Paper 2 for instant roots.",
+    trap: "When a = m (a parameter) and 'two distinct real roots' is asked, you MUST also state m ≠ 0!"
+  },
+  {
+    title: "Sum & Product of Polynomial Roots (HL)",
+    loc: "HL p. 3 · 2.12", level: "HL", unit: "U3",
+    formula: "$$\\text{Sum} = -\\frac{a_{n-1}}{a_n} \\qquad \\text{Product} = \\frac{(-1)^n a_0}{a_n}$$",
+    triggers: "sum of roots, product of roots, cubic/quartic polynomial",
+    gdc: "Check missing powers! No x^2 term in a cubic means a_2 = 0, so sum of roots = 0.",
+    trap: "Wrong sign on product: (-1)^n is negative for cubics (n=3) and positive for quartics (n=4)."
+  },
+  {
+    title: "Rational Function Asymptotes",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U2",
+    formula: "$$g(x) = \\frac{ax+b}{cx+d} \\implies \\text{VA: } x = -\\frac{d}{c}, \\quad \\text{HA: } y = \\frac{a}{c}$$",
+    triggers: "vertical asymptote, horizontal asymptote, x-intercept of rational function",
+    gdc: "Graph it to visually confirm asymptotes in 3 seconds!",
+    trap: "Sign trap when denominator is reversed, e.g. (3x+1)/(5-x) has c = -1, so HA is y = -3!"
+  },
+  {
+    title: "Inverse Function Shortcut & Domain Swap",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U2",
+    formula: "$$f^{-1}(k) = x \\iff f(x) = k \\qquad \\text{Dom}(f^{-1}) = \\text{Ran}(f)$$",
+    triggers: "find f^{-1}(-2.2), inverse exists (one-to-one), reflection in y=x, self-inverse f(f(x))=x",
+    gdc: "To find f^{-1}(k), NEVER waste time inverting f(x)—just solve f(x) = k on GDC!",
+    trap: "Forgetting to restrict domain of a quadratic at its vertex so it becomes one-to-one."
+  },
+  {
+    title: "Sequence Recovery & Consecutive Terms",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U1",
+    formula: "$$u_1 = S_1,\\; u_n = S_n - S_{n-1} \\qquad \\text{AP: } 2u_2 = u_1+u_3 \\qquad \\text{GP: } u_2^2 = u_1 u_3$$",
+    triggers: "given S_n find u_2 or d, three consecutive terms in m form a geometric/arithmetic sequence",
+    gdc: "Instant algebraic setup for 'Show that' questions like Paper 2 Q5 a and Q9 b!",
+    trap: "Confusing S_2 with u_2! S_2 = u_1 + u_2, so u_2 = S_2 - S_1."
+  },
+  {
+    title: "Function Transformations Order",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U2",
+    formula: "$$y = a\\,f\\big(b(x - h)\\big) + k$$",
+    triggers: "stretch, translation, reflection in x-axis / y-axis, transformed graph",
+    gdc: "Horizontal changes (inside f) act OPPOSITE: scale factor 1/|b|, shift +h. Factor b out FIRST!",
+    trap: "f(2x - 6) is NOT shift right 6 then stretch 1/2—wait: shift right 6 THEN stretch 1/2 gives (6/2)=3, OR stretch 1/2 THEN shift right 3! Factor to f(2(x-3)) to never mess up."
+  },
+  {
+    title: "Remainder & Factor Theorems",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U3",
+    formula: "$$P(x) \\div (x - c) \\implies \\text{Remainder} = P(c); \\quad (x-c) \\text{ is a factor} \\iff P(c) = 0$$",
+    triggers: "remainder when divided by (x-c), factor theorem, synthetic division",
+    gdc: "Evaluate P(c) directly or check roots on GDC graph.",
+    trap: "Dividing by (x + 2) means c = -2, NOT +2!"
+  },
+  {
+    title: "Mathematical Induction Template (HL)",
+    loc: "NOT IN BOOKLET", level: "NOT", unit: "U1",
+    formula: "$$\\text{1. Base } P(1) \\to \\text{2. Assume } P(k) \\to \\text{3. Prove } P(k+1) \\to \\text{4. Conclude } \\forall n \\in \\mathbb{Z}^+$$",
+    triggers: "prove by mathematical induction, for all positive integers n",
+    gdc: "Paper 1/2 algebraic proof—no GDC shortcut, pure structure marks!",
+    trap: "Mr. Pablo & IB Examiner rule: you MUST explicitly write the word 'Assume' in Step 2 and write the full formal conclusion sentence!"
+  }
+];
+
+const RADAR_QUESTIONS = [
+  {
+    stem: "For $g(x) = \\dfrac{3x+1}{5-x}$, find the equation of the horizontal asymptote and $g^{-1}(-2.2)$.",
+    options: [
+      "NOT IN BOOKLET → HA: $y = a/c = -3$; solve $g(x) = -2.2$",
+      "Booklet p. 3 · 2.6 → $x = -b/(2a)$",
+      "Booklet p. 2 · 1.5 → Take $\\log$ of both sides",
+      "NOT IN BOOKLET → HA: $y = 3/5$; invert $g(x)$ first"
+    ],
+    ans: 0,
+    why: "Rational asymptotes and the inverse shortcut are NOT in the booklet. Denominator is $-x+5$, so HA is $y = 3/(-1) = -3$, and $g^{-1}(-2.2)$ is fastest by solving $g(x) = -2.2$ ($x = -15$)."
+  },
+  {
+    stem: "The numbers $2m-5$, $m+5$, and $6m+3$ are the first three terms of a geometric sequence. Show that $11m^2 = 34m + 40$.",
+    options: [
+      "Booklet p. 2 · 1.2 → Set $2(m+5) = (2m-5)+(6m+3)$",
+      "NOT IN BOOKLET (GP ratio test) → $(m+5)^2 = (2m-5)(6m+3)$",
+      "Booklet p. 2 · 1.8 → $S_\\infty = u_1/(1-r)$",
+      "Booklet p. 3 · 2.7 → $\\Delta = b^2 - 4ac = 0$"
+    ],
+    ans: 1,
+    why: "Consecutive geometric terms satisfy $u_2/u_1 = u_3/u_2 \\iff u_2^2 = u_1 u_3$. Expanding gives $11m^2 = 34m + 40$."
+  },
+  {
+    stem: "The sum of the first $n$ terms of an arithmetic sequence is $S_n = 2n^2 + 4n$. Find the second term $u_2$.",
+    options: [
+      "Booklet p. 2 · 1.2 → Plug $n=2$ into $S_n$ to get $u_2 = 16$",
+      "NOT IN BOOKLET → $u_2 = S_2 - S_1 = 16 - 6 = 10$",
+      "Booklet p. 2 · 1.3 → $u_2 = u_1 r$",
+      "Booklet p. 3 · 2.6 → Vertex $x = -4/(4) = -1$"
+    ],
+    ans: 1,
+    why: "Classic trap! $S_2$ is $u_1 + u_2$, NOT $u_2$. Always use $u_n = S_n - S_{n-1}$ (NOT in booklet)."
+  },
+  {
+    stem: "Kathleen borrows $\\$50\\,000$ at $5\\%$ p.a. compounded half-yearly. Find the amount owed after $5$ years.",
+    options: [
+      "Booklet p. 2 · 1.4 → $FV = 50000(1 + 5/(100\\cdot 2))^{2\\cdot 5}$",
+      "Booklet p. 2 · 1.4 → $FV = 50000(1 + 5/100)^{5}$",
+      "Booklet p. 2 · 1.2 → $S_5 = \\frac{5}{2}(2u_1 + 4d)$",
+      "Booklet p. 2 · 1.8 → $S_\\infty = 50000/(1-0.05)$"
+    ],
+    ans: 0,
+    why: "Half-yearly means $k = 2$ compounding periods per year, so $kn = 10$ periods at $2.5\\%$ each (Booklet p. 2 · 1.4)."
+  },
+  {
+    stem: "For what values of $m$ does $f(x) = mx^2 + (2m-1)x + (m+2)$ have two distinct real roots?",
+    options: [
+      "Booklet p. 3 · 2.7 → $\\Delta = b^2 - 4ac > 0$ AND $m \\neq 0$",
+      "Booklet p. 3 · 2.7 → $\\Delta = b^2 - 4ac \\ge 0$",
+      "Booklet p. 3 · 2.6 → $-b/(2a) > 0$",
+      "HL p. 3 · 2.12 → $-a_{n-1}/a_n > 0$"
+    ],
+    ans: 0,
+    why: "Two distinct real roots requires $\\Delta > 0$, AND because $m$ is the $x^2$ coefficient, $m \\neq 0$ (otherwise it's linear with only 1 root!)."
+  },
+  {
+    stem: "Find the coefficient of $x^6$ in the expansion of $\\left(x^2 + \\dfrac{3}{x}\\right)^{12}$.",
+    options: [
+      "Booklet p. 2 · 1.9 → $T_{r+1} = \\binom{12}{r}(x^2)^{12-r}(3x^{-1})^r$, solve $24-3r=6$",
+      "Booklet p. 2 · 1.3 → Geometric sum with $r = 3/x$",
+      "HL p. 3 · 1.10 → Permutations ${}^{12}P_6$",
+      "Booklet p. 2 · 1.7 → Change of base log formula"
+    ],
+    ans: 0,
+    why: "Binomial Theorem (Booklet p. 2 · 1.9): match the power of $x$: $2(12-r) - r = 6 \\implies 24 - 3r = 6 \\implies r = 6$."
+  },
+  {
+    stem: "The sum to infinity of a geometric sequence equals $4$ times the second term. Calculate $r$.",
+    options: [
+      "Booklet p. 2 · 1.8 & 1.3 → $\\dfrac{a}{1-r} = 4ar$ with $|r| < 1$",
+      "Booklet p. 2 · 1.2 → $S_n = 4(u_1 + d)$",
+      "Booklet p. 2 · 1.3 → $\\dfrac{a(1-r^n)}{1-r} = 4ar$",
+      "Booklet p. 3 · 2.7 → Set $r = 4$"
+    ],
+    ans: 0,
+    why: "Combine Booklet 1.8 ($S_\\infty = a/(1-r)$) and 1.3 ($u_2 = ar$). Dividing by $a\\neq 0$ gives $4r^2 - 4r + 1 = 0 \\implies r = 1/2$."
+  },
+  {
+    stem: "Consider $10, x, 2.5, \\dots$ (all positive). Find the first term less than $0.0001$.",
+    options: [
+      "Booklet p. 2 · 1.3 + GDC Table/Logs → $10(0.5)^{n-1} < 0.0001$ (flip sign if dividing by $\\ln 0.5$!)",
+      "Booklet p. 2 · 1.2 → $10 + (n-1)(-3.75) < 0.0001$",
+      "Booklet p. 2 · 1.8 → $S_\\infty < 0.0001$",
+      "Booklet p. 2 · 1.4 → Compound interest with $k = 12$"
+    ],
+    ans: 0,
+    why: "Since $0 < r = 0.5 < 1$, $\\ln(0.5) < 0$, so dividing flips the inequality! On Paper 2, GDC Table instantly shows $n=18$ ($u_{18} = 7.63\\times 10^{-5}$)."
+  },
+  {
+    stem: "Let $f(x) = \\sqrt{2x-4}$ and $g(x) = x^2 - 3x - 8$. Find the excluded interval $a < x < b$ of the domain of $f \\circ g$.",
+    options: [
+      "NOT IN BOOKLET → Require $2g(x) - 4 \\ge 0 \\implies 2(x-5)(x+2) \\ge 0$",
+      "NOT IN BOOKLET → Require $2x - 4 \\ge 0$ only",
+      "Booklet p. 3 · 2.6 → Find axis of symmetry of $g(x)$",
+      "Booklet p. 3 · 2.7 → Set $\\Delta < 0$"
+    ],
+    ans: 0,
+    why: "Composite domain works inside-out: $g(x)$ must satisfy $f$'s domain ($2g(x)-4 \\ge 0$), excluding $-2 < x < 5$."
+  },
+  {
+    stem: "Zoe earns $€20\\,000$ in Year 1 and her salary increases by $2.5\\%$ each year. Find total earned in her first $10$ years.",
+    options: [
+      "Booklet p. 2 · 1.3 → Geometric sum $S_{10}$ with $u_1 = 20000, r = 1.025$",
+      "Booklet p. 2 · 1.4 → Single lump sum $FV = 20000(1.025)^{10}$",
+      "Booklet p. 2 · 1.2 → Arithmetic sum with $d = 2.5$",
+      "Booklet p. 2 · 1.8 → $S_\\infty = 20000/(1 - 1.025)$"
+    ],
+    ans: 0,
+    why: "Each year's salary is a term in a GP ($r=1.025$), and TOTAL earned over 10 years is the SUM $S_{10}$ (Booklet p. 2 · 1.3), NOT $u_{10}$!"
+  },
+  {
+    stem: "HL: Find the remainder when $P(x) = 3x^3 + 11x^2 - 7x - 19$ is divided by $(x + 2)$.",
+    options: [
+      "NOT IN BOOKLET (Remainder Theorem) → Compute $P(-2)$",
+      "NOT IN BOOKLET (Remainder Theorem) → Compute $P(+2)$",
+      "HL p. 3 · 2.12 → Compute $-a_2 / a_3$",
+      "Booklet p. 3 · 2.7 → Compute $b^2 - 4ac$"
+    ],
+    ans: 0,
+    why: "Dividing by $(x - c) = (x - (-2))$ leaves remainder $P(-2)$. Watch the sign flip from $+2$ to $-2$!"
+  },
+  {
+    stem: "A ball is kicked from the middle of a $10\\text{ m}$ wide rooftop along $y = -0.04x^2 + 0.6x + 10$. Find its distance from the building when it hits the ground.",
+    options: [
+      "Booklet p. 3 · 2.7 → Solve $y=0$ ($x=25$), then SUBTRACT half-width ($5\\text{ m}$) $\\implies 20\\text{ m}$",
+      "Booklet p. 3 · 2.7 → Solve $y=0 \\implies 25\\text{ m}$",
+      "Booklet p. 3 · 2.6 → $x = -0.6/(2(-0.04)) = 7.5\\text{ m}$",
+      "Booklet p. 3 · 2.1 → Gradient formula"
+    ],
+    ans: 0,
+    why: "Classic IB geometry trap! The building spans $x = -5$ to $x = 5$, so distance from the building wall is $25 - 5 = 20\\text{ m}$."
+  }
+];
+
+const PAPER2_QS = [
+  { id: 1, cat: "func", title: "Q1 — Rational Function & Inverse", booklet: "NOT IN BOOKLET (Vault #3 & #4)",
+    stem: "$g(x) = \\dfrac{3x+1}{5-x}$ for $x \\neq 5$",
+    parts: ["a(i) Vertical asymptote", "a(ii) Horizontal asymptote", "a(iii) $x$-intercept", "b) Find $g^{-1}(-2.2)$"],
+    gdc: "Graph $Y_1=(3x+1)/(5-x)$ and $Y_2=-2.2$ → Intersect at $x=-15$.",
+    sol: "a(i) $5-x=0 \\implies \\mathbf{x=5}$.<br>a(ii) Leading ratio $\\frac{3}{-1} \\implies \\mathbf{y=-3}$.<br>a(iii) $3x+1=0 \\implies \\mathbf{x=-\\frac{1}{3}}$.<br>b) Solve $g(x)=-2.2 \\implies 3x+1=-11+2.2x \\implies 0.8x=-12 \\implies \\mathbf{-15}$.",
+    trap: "Write equations (`x = 5`, `y = -3`), not bare numbers! Watch $-x$ in the denominator."
+  },
+  { id: 2, cat: "fin", title: "Q2 — Exponential Cold Spread", booklet: "SL/HL p. 2 · 1.5 & 1.7",
+    stem: "$N = 3 \\times (2.05)^{0.8t}$ ($t$ in days).",
+    parts: ["a) Initial infected students", "b) Infected after 9 days", "c) Time for all 2000 students"],
+    gdc: "For (c), Graph $Y_1 = 3(2.05)^{0.8X}$ and $Y_2 = 2000$ → Intersect at $X = 11.32$.",
+    sol: "a) $t=0 \\implies N(0) = \\mathbf{3}$.<br>b) $N(9) = 3(2.05)^{7.2} \\approx 526.93 \\implies \\mathbf{527}$ students.<br>c) $(2.05)^{0.8t} = \\frac{2000}{3} \\implies t = \\frac{\\ln(2000/3)}{0.8\\ln(2.05)} \\approx \\mathbf{11.3\\text{ days}}$ (3 sf).",
+    trap: "Do not round $0.8 \\times 9 = 7.2$ or intermediate logs!"
+  },
+  { id: 3, cat: "func", title: "Q3 — Battery Charge Quadratic", booklet: "SL/HL p. 3 · 2.7",
+    stem: "$Q(t) = 0.005t^2 - 0.735t + 30$, $0 \\le t \\le 70$.",
+    parts: ["a) Fully charged ($t=0$)", "b) Charge after 10 hours", "c) Charged Sunday 2 p.m.; day when $Q(t) < 5$"],
+    gdc: "Solve $0.005t^2 - 0.735t + 25 = 0$ with PolySmlt2: $t = 53.44$ or $93.56$.",
+    sol: "a) $\\mathbf{30\\text{ mC}}$.<br>b) $Q(10) = 0.5 - 7.35 + 30 = \\mathbf{23.15\\text{ mC}}$.<br>c) Valid root in $[0,70]$ is $t \\approx 53.44\\text{ h}$. Sun 2pm + 48h = Tue 2pm; +5.44h = Tue ~7:27pm → **Tuesday**.",
+    trap: "Must reject $t = 93.56$ because it violates $0 \\le t \\le 70$!"
+  },
+  { id: 4, cat: "func", title: "Q4 — Factored Quadratic & Range", booklet: "SL/HL p. 3 · 2.6 + Vault #7",
+    stem: "$g(x) = ax(x-p)$, $a,p \\in \\mathbb{Z}^+$, $x$-intercept $(8,0)$, passes through $(-1,18)$.",
+    parts: ["a) Write down $p$", "b) Find $a$", "c) Equation of axis of symmetry", "d) Hence, range of $g$"],
+    gdc: "Verify vertex $(4, -32)$ with GDC Graph → Minimum.",
+    sol: "a) $\\mathbf{p = 8}$.<br>b) $a(-1)(-9) = 18 \\implies \\mathbf{a = 2}$.<br>c) Midpoint of $0$ and $8$: $\\mathbf{x = 4}$.<br>d) $g(4) = 2(4)(-4) = -32$ and $a>0 \\implies \\mathbf{y \\ge -32}$.",
+    trap: "Part (c) MUST be written as an equation: `x = 4`."
+  },
+  { id: 5, cat: "seq", title: "Q5 — Geometric Sequence in m & AP Link", booklet: "SL/HL p. 2 · 1.2, 1.3, 1.8 + Vault #2",
+    stem: "$2m-5, m+5, 6m+3$ are the first three terms of a geometric sequence.",
+    parts: ["a) Show $11m^2 = 34m + 40$", "b) Find both values of $m$", "c) Common ratios", "d(i) Converges/diverges + reason", "d(ii) $S_\\infty$ of convergent", "e) Divergent terms are 1st, 2nd, $n$th of AP; find $n$"],
+    gdc: "Solve $11m^2 - 34m - 40 = 0$ with PolySmlt2 → $m = 4, -10/11$.",
+    sol: "a) $(m+5)^2=(2m-5)(6m+3) \\implies m^2+10m+25=12m^2-24m-15 \\implies 11m^2=34m+40$.<br>b) $\\mathbf{m = 4}$ or $\\mathbf{m = -\\frac{10}{11}}$.<br>c) $m=4 \\implies \\mathbf{r=3}$; $m=-\\frac{10}{11} \\implies \\mathbf{r=-\\frac{3}{5}}$.<br>d(i) $r=-\\frac{3}{5}$ converges ($|r|<1$); $r=3$ diverges ($|r|\\ge 1$).<br>d(ii) $S_\\infty = \\frac{-75/11}{1-(-3/5)} = \\mathbf{-\\frac{375}{88}} \\approx \\mathbf{-4.26}$.<br>e) AP: $3, 9, \\dots$ ($d=6$); $3+6(n-1)=27 \\implies \\mathbf{n = 5}$.",
+    trap: "In (a) NEVER plug $m=4$ into the 'Show that' equation. In d(i) explicitly write $|r| < 1$."
+  },
+  { id: 6, cat: "func", title: "Q6 — Rooftop Ball Trajectory", booklet: "SL/HL p. 3 · 2.6 & 2.7",
+    stem: "Building $10\\text{ m}$ wide; ball starts middle of rooftop. $y = -0.04x^2 + 0.6x + 10$.",
+    parts: ["a) Height of building", "b) Distance away from building at ground", "c) Maximum height above ground"],
+    gdc: "Graph $Y_1$: Zero at $x = 25$, Maximum at $(7.5, 12.25)$.",
+    sol: "a) $y(0) = \\mathbf{10\\text{ m}}$.<br>b) $y=0 \\implies x=25\\text{ m}$. Right edge of building is $x=5\\text{ m}$, so distance $= 25 - 5 = \\mathbf{20\\text{ m}}$.<br>c) $x_v = -\\frac{0.6}{-0.08} = 7.5 \\implies y_{\\max} = \\mathbf{12.25\\text{ m}}$.",
+    trap: "BIGGEST TRAP: Forgetting to subtract half the building width ($5\\text{ m}$) from $x=25$!"
+  },
+  { id: 7, cat: "func", title: "Q7 — Composite Function Domain & Range", booklet: "NOT IN BOOKLET (Vault #5 & #6)",
+    stem: "$f(x) = \\sqrt{2x-4}$, $g(x) = x^2 - 3x - 8$. Domain of $f\\circ g$ excludes $a < x < b$.",
+    parts: ["a) Find $a$ and $b$", "b) Sketch $f\\circ g$", "c) Write down range of $f\\circ g$"],
+    gdc: "Graph $Y_1 = \\sqrt{2(x^2-3x-8)-4}$ to confirm the two branches at $x=-2$ and $x=5$.",
+    sol: "a) $2(x^2-3x-8)-4 = 2(x-5)(x+2) \\ge 0 \\implies x\\le -2$ or $x\\ge 5$. Excluded: $-2<x<5 \\implies \\mathbf{a=-2, b=5}$.<br>b) Two upward radical branches starting at $(-2,0)$ left and $(5,0)$ right.<br>c) $\\mathbf{y \\ge 0}$.",
+    trap: "Do not confuse the included domain with the EXCLUDED interval $a < x < b$."
+  },
+  { id: 8, cat: "seq", title: "Q8 — Infinite GP: S_∞ = 4u_2", booklet: "SL/HL p. 2 · 1.3 & 1.8",
+    stem: "Geometric sequence with first term $a\\neq 0$, ratio $r$. $S_\\infty = 4 u_2$.",
+    parts: ["a) Calculate $r$", "b) Given $a=32$, calculate $S_8$"],
+    gdc: "Evaluate $S_8$ directly: $32(1-0.5^8)/0.5 = 63.75$.",
+    sol: "a) $\\frac{a}{1-r} = 4ar \\implies 4r^2 - 4r + 1 = 0 \\implies (2r-1)^2 = 0 \\implies \\mathbf{r = 0.5}$.<br>b) $S_8 = \\frac{32(1-0.5^8)}{0.5} = \\mathbf{63.75}$ (exact; $63.8$ to 3 sf).",
+    trap: "Always divide out $a\\neq 0$ cleanly rather than setting $a=1$."
+  },
+  { id: 9, cat: "seq", title: "Q9 — Recovering AP from S_n", booklet: "SL/HL p. 2 · 1.2 + Vault #1",
+    stem: "$S_n = 2n^2 + 4n$.",
+    parts: ["a(i) $S_1$", "a(ii) $S_2$", "b) $u_2$", "c) Show $d=4$", "d) $u_{15}$", "e) Smallest $n$ for $u_n > 100$", "f) $n$ for $S_n = 1920$"],
+    gdc: "For (f), PolySmlt2 on $2n^2 + 4n - 1920 = 0 \\implies n = 30$.",
+    sol: "a(i) $\\mathbf{6}$. a(ii) $\\mathbf{16}$. b) $u_2 = 16-6 = \\mathbf{10}$. c) $d = 10-6 = \\mathbf{4}$. d) $u_{15} = 6+14(4) = \\mathbf{62}$. e) $4n+2 > 100 \\implies n > 24.5 \\implies \\mathbf{n=25}$. f) $(n+32)(n-30)=0 \\implies \\mathbf{n=30}$.",
+    trap: "Reject $n = -32$ in part (f) since $n \\in \\mathbb{Z}^+$."
+  },
+  { id: 10, cat: "fin", title: "Q10 — 3 Investment Options", booklet: "SL/HL p. 2 · 1.4",
+    stem: "$\\$1000$: Opt 1 ($\\$15$/yr), Opt 2 ($2\\%$ p.a. annual), Opt 3 ($1.6\\%$ p.a. monthly).",
+    parts: ["a(i–iii) Value after 5 years for each option", "b) Split $\\$400$ Opt 2 + $\\$600$ Opt 3: complete years to earn target interest $I$"],
+    gdc: "For (b), Table $Y_1 = 400(1.02)^X + 600(1+0.016/12)^{12X} - 1000$ and read first integer $X$ with $Y_1 \\ge I$.",
+    sol: "a(i) $\\mathbf{\\$1075}$.<br>a(ii) $1000(1.02)^5 = \\mathbf{\\$1104.08}$.<br>a(iii) $1000(1+\\frac{1.6}{1200})^{60} = \\mathbf{\\$1083.23}$.<br>b) Solve $V(n) - 1000 \\ge I$ via GDC Table *(target $I$ was cropped in screenshot)*.",
+    trap: "Interest earned is $V(n) - 1000$, NOT $V(n)$!"
+  },
+  { id: 11, cat: "seq", title: "Q11 — GP from u_4 and u_5", booklet: "SL/HL p. 2 · 1.3",
+    stem: "$u_4 = 25.92$, $u_5 = 15\\text{[cropped]}$.",
+    parts: ["a) Common ratio $r$", "b) First term $u_1$", "c) $S_{20}$ to nearest integer"],
+    gdc: "Store exact $r$ (`STO → R`) and $u_1$ (`STO → A`) so $S_{20}$ has zero rounding drift.",
+    sol: "Method: $r = u_5/u_4$, $u_1 = u_4/r^3$, $S_{20} = u_1(1-r^{20})/(1-r)$.<br>*(If $u_5=15.552$: $r=\\mathbf{0.6}$, $u_1=\\mathbf{120}$, $S_{20}\\approx 299.989 \\to \\mathbf{300}$.)*",
+    trap: "Check rounding override: 'nearest integer'!"
+  },
+  { id: 12, cat: "seq", title: "Q12 — Positive GP 10, x, 2.5, ...", booklet: "SL/HL p. 2 · 1.3, 1.5, 1.7",
+    stem: "Geometric sequence $10, x, 2.5, \\dots$, all terms positive.",
+    parts: ["a) Common ratio", "b) 10th term", "c) First term $< 0.0001$"],
+    gdc: "GDC Table $Y_1 = 10(0.5)^{X-1}$ instantly shows $X=18$ is first $< 0.0001$.",
+    sol: "a) $r^2 = 0.25, r>0 \\implies \\mathbf{r = 0.5}$.<br>b) $u_{10} = 10(0.5)^9 = \\mathbf{\\frac{5}{256}} \\approx \\mathbf{0.0195}$.<br>c) $n-1 > \\frac{\\ln(10^{-5})}{\\ln(0.5)} \\approx 16.61 \\implies \\mathbf{n=18}$, $\\mathbf{u_{18} = 7.63\\times 10^{-5}}$.",
+    trap: "Dividing by $\\ln(0.5) < 0$ FLIPS the inequality! State both $n=18$ and $u_{18}$."
+  },
+  { id: 13, cat: "fin", title: "Q13 — Bank Loan Half-Yearly", booklet: "SL/HL p. 2 · 1.4",
+    stem: "$\\$50\\,000$ at $5\\%$ p.a. compounded half-yearly for 5 years.",
+    parts: ["a) Number of times interest charged", "b) Amount owed in 5 yrs (nearest thousand)", "c) Years until value exceeds $\\$70\\,000$"],
+    gdc: "Table $Y_1 = 50000(1.025)^{2X}$: at $X=6.5$ ($\\$68\\,926$), at $X=7$ ($\\$70\\,649$).",
+    sol: "a) $2\\times 5 = \\mathbf{10}$.<br>b) $50000(1.025)^{10} = \\$64\\,004.23 \\implies \\mathbf{\\$64\\,000}$.<br>c) $n > 6.813 \\implies \\mathbf{7\\text{ years}}$.",
+    trap: "Part (b) demands **nearest thousand dollars** (`$64 000`), not 3 sf!"
+  },
+  { id: 14, cat: "fin", title: "Q14 — Zoe's Annual Salary", booklet: "SL/HL p. 2 · 1.3",
+    stem: "Year 1: $€20\\,000$, increases $2.5\\%$ each year. (All answers to **2 d.p.**)",
+    parts: ["a) Annual salary in 4th year", "b) Total earned in first 10 years"],
+    gdc: "$u_4 = 20000(1.025)^3$, $S_{10} = 20000(1.025^{10}-1)/0.025$.",
+    sol: "a) $\\mathbf{€21\\,537.81}$.<br>b) $\\mathbf{€224\\,067.64}$.",
+    trap: "4th year is $r^3$ (not $r^4$). Strictly round to **2 decimal places**."
+  },
+  { id: 15, cat: "seq", title: "Q15 — Arithmetic Sequence 0.5, 1.8, 3.1", booklet: "SL/HL p. 2 · 1.2",
+    stem: "$u_1 = 0.5, u_2 = 1.8, u_3 = 3.1$.",
+    parts: ["a) Common difference", "b) 30th term", "c) Sum of first 30 terms"],
+    gdc: "Use $S_{30} = 15(u_1 + u_{30})$ directly from part (b)!",
+    sol: "a) $\\mathbf{d = 1.3}$.<br>b) $u_{30} = 0.5 + 29(1.3) = \\mathbf{38.2}$.<br>c) $S_{30} = 15(0.5 + 38.2) = \\mathbf{580.5}$.",
+    trap: "Don't recalculate with $2u_1+(n-1)d$ when you already have $u_{30}$!"
+  },
+  { id: 16, cat: "seq", title: "Q16 — AP vs. GP Race (w_n > u_n)", booklet: "SL/HL p. 2 · 1.2 & 1.3",
+    stem: "AP: $300, 321, 342$. GP: $1, 2, 4$.",
+    parts: ["a(i) $u_{15}$", "a(ii) $S_{20}$ (AP)", "b(i) $w_{15}$", "b(ii) $S_{20}$ (GP)", "c) Smallest $n$ with $w_n > u_n$"],
+    gdc: "Table $Y_1 = 2^{X-1}$ and $Y_2 = 300+21(X-1)$: at $X=9$ ($256<468$), at $X=10$ ($512>489$).",
+    sol: "a(i) $\\mathbf{594}$. a(ii) $\\mathbf{9990}$. b(i) $2^{14} = \\mathbf{16\\,384}$. b(ii) $2^{20}-1 = \\mathbf{1\\,048\\,575}$. c) $\\mathbf{n = 10}$.",
+    trap: "Always write down BOTH $n=9$ and $n=10$ values to justify part (c)!"
+  },
+  { id: 17, cat: "seq", title: "Q17 — AP-to-GP Bridge", booklet: "SL/HL p. 2 · 1.2 & 1.3",
+    stem: "AP has $u_3 = 40, u_5 = 80$. $u_3$ and $u_5$ are 1st and 2nd terms of a GP.",
+    parts: ["a) Common difference $d$", "b) First term $u_1$", "c) Sum of first 10 terms of GP"],
+    gdc: "$40(2^{10}-1) = 40920$.",
+    sol: "a) $2d = 40 \\implies \\mathbf{d = 20}$.<br>b) $u_1 = 40 - 40 = \\mathbf{0}$.<br>c) GP has $g_1=40, r=2 \\implies S_{10} = 40(1023) = \\mathbf{40\\,920}$.",
+    trap: "Don't panic when $u_1 = 0$—zero is a completely valid first term!"
+  },
+  { id: 18, cat: "seq", title: "Q18 — Linear Term & System AP", booklet: "SL/HL p. 2 · 1.2",
+    stem: "$a_n = 4n - 9$; second AP $b_2 = 7, b_5 = 1$.",
+    parts: ["a(i) $a_7$", "a(ii) First $n$ with $a_n > 300$", "a(iii) First term and $d$ of $b_n$"],
+    gdc: "Quick arithmetic—faster by hand than GDC!",
+    sol: "a(i) $4(7)-9 = \\mathbf{19}$.<br>a(ii) $4n>309 \\implies n>77.25 \\implies \\mathbf{n=78}$.<br>a(iii) $3d = -6 \\implies \\mathbf{d=-2}, \\mathbf{b_1=9}$.",
+    trap: "$b_5 - b_2 = 3d$ (not $2d$ or $4d$)."
+  },
+  { id: 19, cat: "seq", title: "Q19 — Running Race Training Plan", booklet: "SL/HL p. 2 · 1.2",
+    stem: "Week 1: $5\\text{ km}$, $+0.4\\text{ km/wk}$, 16 weeks.",
+    parts: ["a) Formula for $a_n$", "b(i) Distance in week 16", "b(ii) Total in 16 weeks", "b(iii) First week total exceeds $200\\text{ km}$"],
+    gdc: "Table $Y_1 = 0.2X^2 + 4.8X$: $S_{21}=189$, $S_{22}=202.4$.",
+    sol: "a) $\\mathbf{a_n = 0.4n + 4.6}$.<br>b(i) $\\mathbf{11\\text{ km}}$.<br>b(ii) $\\mathbf{128\\text{ km}}$.<br>b(iii) **Week 22**.",
+    trap: "Show $S_{21}=189 < 200$ and $S_{22}=202.4 > 200$ for full justification marks."
+  },
+  { id: 20, cat: "seq", title: "Q20 — Decreasing AP (d < 0)", booklet: "SL/HL p. 2 · 1.2",
+    stem: "$a_1 = 20, d = -3$.",
+    parts: ["a) $a_4$", "b) $S_4$", "c) Find $n$ when $S_n = 55$"],
+    gdc: "PolySmlt2 on $3n^2 - 43n + 110 = 0 \\implies n = 11$ or $10/3$.",
+    sol: "a) $20 - 9 = \\mathbf{11}$.<br>b) $2(20+11) = \\mathbf{62}$.<br>c) $(n-11)(3n-10)=0 \\implies \\mathbf{n = 11}$ (reject $10/3 \\notin \\mathbb{Z}^+$).",
+    trap: "Why can $S_{11} = 55$ be SMALLER than $S_4 = 62$? Because later terms turn negative!"
+  }
+];
+
+const FLASHCARDS = [
+  { tag: "NOT IN BOOKLET · U2", front: "How do you find the Vertical & Horizontal Asymptotes of $g(x) = \\dfrac{ax+b}{cx+d}$?", back: "<strong>VA:</strong> Set denominator $= 0 \\implies x = -\\frac{d}{c}$.<br><strong>HA:</strong> Ratio of $x$-coefficients $\\implies y = \\frac{a}{c}$.<br><em>Trap:</em> Watch reversed denominators like $5 - x$ ($c = -1$)." },
+  { tag: "NOT IN BOOKLET · U2", front: "Fastest way to compute $g^{-1}(-2.2)$ without finding $g^{-1}(x)$?", back: "Set <strong>$g(x) = -2.2$</strong> and solve for $x$! Saves 2 minutes and eliminates algebraic inversion errors." },
+  { tag: "NOT IN BOOKLET · U1", front: "Given $S_n$, how do you recover $u_1$ and $u_n$?", back: "$u_1 = S_1$, and for $n \\ge 2$, <strong>$u_n = S_n - S_{n-1}$</strong>." },
+  { tag: "NOT IN BOOKLET · U1", front: "Three consecutive terms $a, b, c$: what is the Arithmetic test vs. Geometric test?", back: "<strong>AP:</strong> $2b = a + c$.<br><strong>GP:</strong> $b^2 = ac$." },
+  { tag: "BOOKLET 1.8 · TRAP", front: "When does an infinite geometric series converge? Does $r = -0.6$ converge?", back: "Converges iff <strong>$|r| < 1$</strong> (i.e., $-1 < r < 1$).<br><strong>YES</strong>, $r = -0.6$ converges because $|-0.6| = 0.6 < 1$!" },
+  { tag: "BOOKLET 1.7 · TRAP", front: "What happens when you divide $(0.5)^{n-1} < 10^{-5}$ by $\\ln(0.5)$?", back: "Because $0 < 0.5 < 1$, $\\ln(0.5)$ is <strong>NEGATIVE</strong> — you MUST <strong>FLIP the inequality sign</strong> to $>$!" },
+  { tag: "BOOKLET 1.4 · TRAP", front: "In Compound Interest, what are $k$ for half-yearly, quarterly, monthly — and how do you find INTEREST earned?", back: "Half-yearly $k=2$, quarterly $k=4$, monthly $k=12$.<br><strong>Interest earned = $FV - PV$</strong> (NOT $FV$!)." },
+  { tag: "BOOKLET 2.7 · TRAP", front: "For $mx^2 + (2m-1)x + (m+2) = 0$ to have TWO distinct real roots, what TWO conditions are required?", back: "1) $\\Delta = b^2 - 4ac > 0$<br>2) <strong>$m \\neq 0$</strong> (if $m=0$, it collapses to a linear equation with only 1 root!)." },
+  { tag: "NOT IN BOOKLET · U2", front: "How do you find the domain of composite function $(f \\circ g)(x)$?", back: "Inside-out: $x \\in \\text{Dom}(g)$ <strong>AND</strong> $g(x) \\in \\text{Dom}(f)$." },
+  { tag: "NOT IN BOOKLET · U2", front: "In $y = a\\,f(b(x-h)) + k$, what is the #1 transformation trap?", back: "Horizontal changes act <strong>OPPOSITE</strong> (stretch by $1/|b|$, shift $+h$). Always <strong>factor $b$ out</strong> first: $f(2x-6) = f(2(x-3))$." },
+  { tag: "MR. PABLO RULE · U2", front: "How must you write a relation as a set of ordered pairs to get full credit?", back: "Always enclose inside <strong>curly brackets</strong> <code>{ }</code>, e.g. $R = \\{(1,-3), (-2,0)\\}$." },
+  { tag: "NOT IN BOOKLET · U3", front: "State the Remainder Theorem and Factor Theorem.", back: "Dividing $P(x)$ by $(x - c)$ leaves remainder <strong>$P(c)$</strong>. $(x-c)$ is a factor $\\iff P(c) = 0$." },
+  { tag: "HL · BOOKLET 2.12", front: "For a cubic $a_3 x^3 + a_2 x^2 + a_1 x + a_0 = 0$, what are the Sum and Product of roots?", back: "Sum $= -\\dfrac{a_2}{a_3}$<br>Product $= \\dfrac{(-1)^3 a_0}{a_3} = -\\dfrac{a_0}{a_3}$." },
+  { tag: "HL · NOT IN BOOKLET", front: "State the Complex Conjugate Root Theorem.", back: "If a polynomial has <strong>real coefficients</strong> and $a + bi$ is a root, then its conjugate <strong>$a - bi$</strong> is automatically a root too!" },
+  { tag: "HL · NOT IN BOOKLET", front: "What are the 4 mandatory IB steps of Proof by Induction?", back: "1. Base case $P(1)$<br>2. <strong>\"Assume\"</strong> $P(k)$ is true (must write the word <em>assume</em>!)<br>3. Prove $P(k+1)$ using $P(k)$<br>4. Formal conclusion sentence for all $n \\in \\mathbb{Z}^+$." },
+  { tag: "EXAM TECHNIQUE", front: "Difference between 'Write down', 'Show that', and 'Hence'?", back: "<strong>Write down:</strong> no working needed (&lt;20s).<br><strong>Show that:</strong> answer is given; NEVER plug it in, prove forward to it.<br><strong>Hence:</strong> MUST use previous part's result." }
+];
+
+// ============ STATE & NAVIGATION ============
+let gpsFilter = 'all';
+let p2Filter = 'all';
+let masteredP2 = new Set(JSON.parse(localStorage.getItem('ibaa_p2') || '[]'));
+let radarDeck = [], radarIdx = 0, radarScore = 0, radarTimes = [], radarTimer = null, radarStart = 0;
+let fcQueue = [], fcMastered = 0;
+let breathInterval = null;
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  renderAllMath();
+}
+
+function updateStats() {
+  document.getElementById('stat-p2').textContent = `${masteredP2.size}/20`;
+  if (radarTimes.length) {
+    const avg = (radarTimes.reduce((a,b)=>a+b,0) / radarTimes.length).toFixed(1);
+    document.getElementById('stat-radar').textContent = `${avg}s`;
+  }
+  document.getElementById('stat-cards').textContent = `${fcMastered}/${FLASHCARDS.length}`;
+}
+
+// ============ TAB 1: RESET ============
+function offloadWorries() {
+  const box = document.getElementById('worry-box');
+  box.value = '';
+  document.getElementById('worry-status').textContent = '✓ Worries offloaded. Working memory clear!';
+  setTimeout(() => document.getElementById('worry-status').textContent = '', 4000);
+}
+
+function startBreath() {
+  stopBreath();
+  const steps = [
+    { phase: 'Inhale #1', sec: 2, scale: 1.15, color: '#38bdf8' },
+    { phase: 'Top-off Inhale', sec: 1, scale: 1.28, color: '#818cf8' },
+    { phase: 'Slow Exhale', sec: 5, scale: 0.92, color: '#34d399' },
+    { phase: 'Inhale #1', sec: 2, scale: 1.15, color: '#38bdf8' },
+    { phase: 'Top-off Inhale', sec: 1, scale: 1.28, color: '#818cf8' },
+    { phase: 'Slow Exhale', sec: 5, scale: 0.92, color: '#34d399' }
+  ];
+  let sIdx = 0, rem = steps[0].sec;
+  const circle = document.getElementById('breath-circle');
+  const pEl = document.getElementById('breath-phase');
+  const sEl = document.getElementById('breath-sec');
+
+  function apply() {
+    const st = steps[sIdx];
+    pEl.textContent = st.phase;
+    sEl.textContent = rem + 's';
+    circle.style.transform = `scale(${st.scale})`;
+    circle.style.borderColor = st.color;
+  }
+  apply();
+  breathInterval = setInterval(() => {
+    rem--;
+    if (rem <= 0) {
+      sIdx++;
+      if (sIdx >= steps.length) {
+        stopBreath();
+        pEl.textContent = 'Locked In ✓';
+        sEl.textContent = '7/7';
+        circle.style.transform = 'scale(1)';
+        circle.style.borderColor = '#34d399';
+        return;
+      }
+      rem = steps[sIdx].sec;
+    }
+    apply();
+  }, 1000);
+}
+function stopBreath() {
+  if (breathInterval) { clearInterval(breathInterval); breathInterval = null; }
+}
+
+// ============ TAB 2: GPS ============
+function setGpsFilter(f, btn) {
+  gpsFilter = f;
+  btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderGPS();
+}
+function renderGPS() {
+  const q = (document.getElementById('gps-search').value || '').toLowerCase();
+  const list = GPS_ITEMS.filter(it => {
+    const matchFilter = gpsFilter === 'all' || it.level === gpsFilter || it.unit === gpsFilter;
+    const hay = (it.title + ' ' + it.loc + ' ' + it.triggers + ' ' + it.trap + ' ' + it.gdc).toLowerCase();
+    return matchFilter && (!q || hay.includes(q));
+  });
+  const grid = document.getElementById('gps-grid');
+  grid.innerHTML = list.map(it => {
+    const badgeClass = it.level === 'NOT' ? 'b-red' : (it.level === 'HL' ? 'b-purple' : 'b-blue');
+    return `<div class="card">
+      <h3>${it.title} <span class="badge ${badgeClass}">${it.loc}</span></h3>
+      <div class="formula-box">${it.formula}</div>
+      <div class="meta-row"><strong>2-Sec Triggers:</strong> ${it.triggers}</div>
+      <div class="gdc-box"><strong>GDC / Speed Move:</strong> ${it.gdc}</div>
+      <div class="trap-box"><strong>Examiner Trap:</strong> ${it.trap}</div>
+    </div>`;
+  }).join('');
+  renderAllMath();
+}
+
+// ============ TAB 3: RADAR ============
+function initRadar() {
+  radarDeck = [...RADAR_QUESTIONS].sort(() => Math.random() - 0.5);
+  radarIdx = 0; radarScore = 0; radarTimes = [];
+  loadRadarQuestion();
+}
+function loadRadarQuestion() {
+  clearInterval(radarTimer);
+  const q = radarDeck[radarIdx];
+  document.getElementById('radar-progress').textContent = `Question ${radarIdx + 1} / ${radarDeck.length}`;
+  document.getElementById('radar-score').textContent = `Score: ${radarScore}`;
+  document.getElementById('radar-stem').innerHTML = q.stem;
+  document.getElementById('radar-feedback').classList.remove('open');
+  document.getElementById('radar-next-btn').style.display = 'none';
+
+  const optOrder = q.options.map((text, idx) => ({ text, idx })).sort(() => Math.random() - 0.5);
+  document.getElementById('radar-options').innerHTML = optOrder.map(o =>
+    `<button class="opt-btn" onclick="answerRadar(${o.idx}, this)">${o.text}</button>`
+  ).join('');
+
+  radarStart = performance.now();
+  const tEl = document.getElementById('radar-timer');
+  tEl.className = 'timer-display';
+  radarTimer = setInterval(() => {
+    const sec = (performance.now() - radarStart) / 1000;
+    tEl.textContent = sec.toFixed(1) + 's';
+    tEl.className = 'timer-display' + (sec > 5 ? ' over' : (sec > 3.5 ? ' warn' : ''));
+  }, 100);
+  renderAllMath();
+}
+function answerRadar(chosenIdx, btn) {
+  clearInterval(radarTimer);
+  const elapsed = (performance.now() - radarStart) / 1000;
+  radarTimes.push(elapsed);
+  const q = radarDeck[radarIdx];
+  const isRight = chosenIdx === q.ans;
+  if (isRight) radarScore++;
+  document.querySelectorAll('#radar-options .opt-btn').forEach(b => b.disabled = true);
+  btn.classList.add(isRight ? 'correct' : 'wrong');
+
+  const fb = document.getElementById('radar-feedback');
+  fb.innerHTML = `<strong style="color:${isRight ? 'var(--green)' : 'var(--red)'}">${isRight ? '✓ CORRECT' : '✗ MISSED'} (${elapsed.toFixed(1)}s ${elapsed <= 5 ? '— 7/7 SPEED!' : '— aim for < 5.0s'})</strong><br><br>${q.why}`;
+  fb.classList.add('open');
+  document.getElementById('radar-score').textContent = `Score: ${radarScore}`;
+  document.getElementById('radar-next-btn').style.display = 'inline-block';
+  document.getElementById('radar-next-btn').textContent = radarIdx + 1 < radarDeck.length ? 'Next Question →' : 'See Final Score';
+  updateStats();
+  renderAllMath();
+}
+function nextRadar() {
+  radarIdx++;
+  if (radarIdx >= radarDeck.length) {
+    const avg = (radarTimes.reduce((a,b)=>a+b,0)/radarTimes.length).toFixed(1);
+    document.getElementById('radar-stem').innerHTML = `<strong>Drill Complete!</strong> Score: ${radarScore}/${radarDeck.length} · Average Recognition Time: <strong>${avg}s</strong>.`;
+    document.getElementById('radar-options').innerHTML = '';
+    document.getElementById('radar-feedback').classList.remove('open');
+    document.getElementById('radar-next-btn').style.display = 'none';
+    return;
+  }
+  loadRadarQuestion();
+}
+
+// ============ TAB 4: PAPER 2 ============
+function setP2Filter(f, btn) {
+  p2Filter = f;
+  btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderPaper2();
+}
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle('open');
+  renderAllMath();
+}
+function toggleMasterP2(qid) {
+  if (masteredP2.has(qid)) masteredP2.delete(qid); else masteredP2.add(qid);
+  localStorage.setItem('ibaa_p2', JSON.stringify([...masteredP2]));
+  updateStats();
+  renderPaper2();
+}
+function renderPaper2() {
+  const list = PAPER2_QS.filter(q => p2Filter === 'all' || q.cat === p2Filter);
+  document.getElementById('p2-list').innerHTML = list.map(q => {
+    const done = masteredP2.has(q.id);
+    return `<div class="card q-card" style="${done ? 'border-color:rgba(52,211,153,0.45);' : ''}">
+      <div class="q-header">
+        <h3 style="margin:0;">${q.title}</h3>
+        <div>
+          <span class="badge ${q.booklet.includes('NOT') ? 'b-red' : 'b-blue'}">${q.booklet}</span>
+          ${done ? '<span class="badge b-green" style="margin-left:6px;">MASTERED ✓</span>' : ''}
+        </div>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      <ul class="q-parts">${q.parts.map(p => `<li>${p}</li>`).join('')}</ul>
+      <div class="q-actions">
+        <button class="btn" onclick="toggleReveal('gdc-${q.id}')">GDC Speed Hack</button>
+        <button class="btn btn-primary" onclick="toggleReveal('sol-${q.id}')">Worked Solution</button>
+        <button class="btn ${done ? 'btn-green' : ''}" onclick="toggleMasterP2(${q.id})">${done ? 'Mastered ✓' : 'Mark Mastered'}</button>
+      </div>
+      <div id="gdc-${q.id}" class="reveal-block">
+        <div class="gdc-box" style="margin:0;"><strong>GDC Move:</strong> ${q.gdc}</div>
+      </div>
+      <div id="sol-${q.id}" class="reveal-block">
+        <div>${q.sol}</div>
+        <div class="trap-box"><strong>Examiner Trap:</strong> ${q.trap}</div>
+      </div>
+    </div>`;
+  }).join('');
+  renderAllMath();
+}
+
+// ============ TAB 5: FLASHCARDS ============
+function resetCards() {
+  fcQueue = FLASHCARDS.map((_, i) => i);
+  fcMastered = 0;
+  loadCard();
+  updateStats();
+}
+function loadCard() {
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  if (!fcQueue.length) {
+    document.getElementById('fc-queue-info').textContent = 'All 16 cards mastered!';
+    document.getElementById('fc-tag').textContent = '7/7 READY';
+    document.getElementById('fc-front').innerHTML = '🎉 You cleared every Non-Booklet &amp; Trap card!';
+    document.getElementById('fc-back').innerHTML = 'Click Reset Deck to run another interleaved pass.';
+    return;
+  }
+  const c = FLASHCARDS[fcQueue[0]];
+  document.getElementById('fc-queue-info').textContent = `Remaining in queue: ${fcQueue.length}`;
+  document.getElementById('fc-tag').textContent = c.tag;
+  document.getElementById('fc-front').innerHTML = c.front;
+  document.getElementById('fc-back').innerHTML = c.back;
+  renderAllMath();
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function rateCard(gotIt) {
+  if (!fcQueue.length) return;
+  const cur = fcQueue.shift();
+  if (gotIt) fcMastered++;
+  else fcQueue.splice(Math.min(2, fcQueue.length), 0, cur); // re-queue 2 cards later!
+  updateStats();
+  loadCard();
+}
+
+// Init
+renderGPS();
+initRadar();
+renderPaper2();
+resetCards();
+updateStats();
+</script>
+</body>
+</html>

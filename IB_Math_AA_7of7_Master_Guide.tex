@@ -1,0 +1,650 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================
+% PACKAGES & TYPOGRAPHY
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.7cm, top=2.0cm, bottom=2.0cm, headheight=15pt]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs, tabularx, longtable, array, multirow}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{eurosym}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{arrows.meta, patterns}
+
+% ============================================================
+% COLOR PALETTE (Academic Precision — Color & B&W Friendly)
+% ============================================================
+\definecolor{Navy}{HTML}{0F2540}
+\definecolor{SlateBlue}{HTML}{1D4ED8}
+\definecolor{BlueBg}{HTML}{EFF6FF}
+\definecolor{Emerald}{HTML}{047857}
+\definecolor{GreenBg}{HTML}{ECFDF5}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{RedBg}{HTML}{FEF2F2}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{AmberBg}{HTML}{FFFBEB}
+\definecolor{Muted}{HTML}{475569}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+% ============================================================
+% HEADERS, FOOTERS & SECTION STYLING
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textbf{IB Math AA (SL/HL)} --- 7/7 Master Guide}
+\fancyhead[R]{\small\color{Muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\color{Muted}Units 1--3 \textbar\ Formula Booklet v1.0 GPS \textbar\ Paper 2 Q1--Q20}
+\fancyfoot[R]{\small\color{Navy}\textbf{Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}
+  {\colorbox{Navy}{\color{white}\small\;\thesection\;}\;}
+  {0.4em}{}
+  [\vspace{2pt}{\color{Navy}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{SlateBlue}}
+  {\thesubsection}
+  {0.6em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=*, align=left, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ============================================================
+% CUSTOM TCOLORBOX ENVIRONMENTS
+% ============================================================
+\tcbset{
+  enhanced,
+  boxrule=0.7pt,
+  arc=4pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{gpsbox}[1]{
+  colback=BlueBg, colframe=SlateBlue,
+  title={\textbf{#1}}, coltitle=white, fonttitle=\small\bfseries,
+  breakable
+}
+
+\newtcolorbox{trapbox}[1][Examiner Trap Alert]{
+  colback=RedBg, colframe=Crimson,
+  title={\textbf{#1}}, coltitle=white, fonttitle=\small\bfseries,
+  breakable
+}
+
+\newtcolorbox{gdcbox}[1][Paper 2 GDC Speed Move]{
+  colback=GreenBg, colframe=Emerald,
+  title={\textbf{#1}}, coltitle=white, fonttitle=\small\bfseries,
+  breakable
+}
+
+\newtcolorbox{psychbox}[1]{
+  colback=AmberBg, colframe=Amber,
+  title={\textbf{#1}}, coltitle=white, fonttitle=\small\bfseries,
+  breakable
+}
+
+\newtcolorbox{qbox}[2]{
+  colback=SoftBg, colframe=Navy,
+  title={\textbf{#1} \hfill \texttt{\footnotesize #2}},
+  coltitle=white, fonttitle=\small\bfseries,
+  unbreakable
+}
+
+\newcommand{\cis}{\operatorname{cis}}
+\newcommand{\pill}[2]{\colorbox{#1}{\color{white}\scriptsize\bfseries\,#2\,}}
+
+% ============================================================
+% DOCUMENT START
+% ============================================================
+\begin{document}
+
+% --- HERO BANNER ---
+\begin{tcolorbox}[colback=Navy, colframe=Navy, arc=6pt, left=14pt, right=14pt, top=14pt, bottom=14pt]
+  {\color{white}\LARGE\bfseries IB Mathematics: Analysis \& Approaches (SL/HL)}\\[4pt]
+  {\color{blue!20!white}\large\bfseries The 7/7 Master Playbook, Formula Booklet GPS \& Paper 2 Walkthrough}\\[8pt]
+  {\color{gray!30!white}\small
+  \textbf{Scope:} 11th Grade Units 1--3 (Sequences, Series, Finance, Proof, Binomial, Functions, Quadratics, Polynomials \& HL Complex Numbers)\\
+  \textbf{Grounded In:} Official IB Formula Booklets v1.0 (\textcopyright\ IBO 2023), Mr.\ Pablo's Class Notes (Oxford Ch.\ 1--3), 195 Kognity Questions, All 20 Exam Style SL Paper 2 Questions (Python-Verified), \& Cognitive Psychology Research.}
+\end{tcolorbox}
+
+\tableofcontents
+\vspace{6pt}
+
+% ============================================================
+% PART 1: 60-SECOND PRE-EXAM EMERGENCY CRAM SHEET (1 PAGE!)
+% ============================================================
+\newpage
+\section{60-Second Pre-Exam Emergency Cram Sheet}
+\vspace{-4pt}
+{\small\textit{Scan this single page 5 minutes before walking into the exam hall to unlock working memory and prime instant formula retrieval.}}
+
+\begin{psychbox}{STEP 1: 90-Second Working-Memory Reset (Before Opening the Paper)}
+\small
+\begin{enumerate}[itemsep=1pt, topsep=1pt]
+  \item \textbf{Expressive Worry Dump (30 s):} Write any test anxiety on scrap paper so intrusive thoughts stop stealing working memory \textit{(Park et al., 2014)}.
+  \item \textbf{Arousal Reappraisal (10 s):} Do \emph{not} try to ``calm down.'' Tell yourself: \emph{``My racing heart is pumping oxygen to my frontal cortex for speed and precision''} \textit{(Jamieson et al., 2010)}.
+  \item \textbf{2$\times$ Physiological Sigh (20 s):} Two quick inhales through the nose (fill lungs + top off), then one long slow exhale. Repeat twice \textit{(Balban et al., 2023)}.
+  \item \textbf{GDC Pre-Flight (30 s):} Verify \textbf{RAD/DEG} mode, clear old \texttt{Y1/Y2}, enable \texttt{a+bi} mode (HL).
+\end{enumerate}
+\end{psychbox}
+
+\vspace{-2pt}
+\subsection*{STEP 2: 5-Second Question-to-Booklet Radar}
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{When You See in the Stem\dots} & \textbf{Jump To Booklet} & \textbf{Instant 7/7 Move} \\
+\midrule
+Constant difference / ``+$d$ each week'' & \textbf{p.\ 2 $\cdot$ \texttt{1.2}} & $u_n = u_1+(n-1)d$, \;$S_n = \frac{n}{2}(u_1+u_n)$ \\
+Constant ratio / ``+$x\%$ each year'' & \textbf{p.\ 2 $\cdot$ \texttt{1.3}} & $r = 1+\frac{x}{100}$; \;$u_n = u_1 r^{n-1}$ \\
+``Sum to infinity'' / ``converges'' & \textbf{p.\ 2 $\cdot$ \texttt{1.8}} & $S_\infty = \frac{u_1}{1-r}$ --- \textbf{MUST state $|r|<1$!} \\
+``Compounded monthly / half-yearly'' & \textbf{p.\ 2 $\cdot$ \texttt{1.4}} & $k=12$ / $k=2$; \;\textbf{Interest $= FV - PV$} \\
+Unknown $n$ or $t$ in exponent & \textbf{p.\ 2 $\cdot$ \texttt{1.5/1.7}} & Paper 2: \textbf{GDC Intersect / Table} (zero sign errors!) \\
+``Coefficient of $x^k$'' / ``constant term'' & \textbf{p.\ 2 $\cdot$ \texttt{1.9}} & $T_{r+1} = \binom{n}{r} a^{n-r} b^r$ (watch minus signs!) \\
+``Axis of symmetry'' / ``max or min'' & \textbf{p.\ 3 $\cdot$ \texttt{2.6}} & $x = -\frac{b}{2a}$ (or $\frac{p+q}{2}$). Write \textbf{\texttt{x = \dots}}! \\
+``Two distinct / equal / no real roots'' & \textbf{p.\ 3 $\cdot$ \texttt{2.7}} & $\Delta = b^2-4ac > 0,\;=0,\;<0$ (check $a\neq 0$!) \\
+``Sum/product of polynomial roots'' (HL) & \textbf{HL p.\ 3 $\cdot$ \texttt{2.12}} & $\text{Sum}=-\frac{a_{n-1}}{a_n}$, \;$\text{Prod}=\frac{(-1)^n a_0}{a_n}$ \\
+Polar / Euler / Powers of $z$ (HL) & \textbf{HL p.\ 3 $\cdot$ \texttt{1.13--14}} & Always sketch quadrant before $\arctan(b/a)$! \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{2pt}
+\begin{trapbox}[STEP 3: The 12 ``NOT IN THE BOOKLET'' Must-Knows (Zero Are Printed!)]
+\footnotesize
+\begin{enumerate}[itemsep=0.5pt, topsep=1pt]
+  \item \textbf{Recover term from sum:} $u_1 = S_1$ and $u_n = S_n - S_{n-1}$ ($n\ge 2$).
+  \item \textbf{Consecutive terms:} AP $\iff 2u_2 = u_1+u_3$; \;GP $\iff u_2^2 = u_1 u_3$.
+  \item \textbf{Rational $g(x)=\frac{ax+b}{cx+d}$:} VA $cx+d=0$;\; HA $y=\frac{a}{c}$;\; $x$-int $ax+b=0$.
+  \item \textbf{Inverse shortcut:} To find $f^{-1}(k)$, just solve $f(x)=k$! Also $\text{Dom}(f^{-1})=\text{Ran}(f)$.
+  \item \textbf{Composite domain $f\circ g$:} Inside-out: $x\in\text{Dom}(g)$ \textbf{AND} $g(x)\in\text{Dom}(f)$.
+  \item \textbf{Domain guards:} denominator $\neq 0$;\; $\sqrt{\text{inside}}\ge 0$;\; $\log(\text{inside}) > 0$.
+  \item \textbf{Perpendicular lines:} $m_1 m_2 = -1$. \quad \textbf{8.\ Quadratics:} $a(x-h)^2+k \to$ vertex $(h,k)$;\; $a(x-p)(x-q) \to x=\frac{p+q}{2}$.
+  \setcounter{enumi}{8}
+  \item \textbf{Transformations $a\,f(b(x-h))+k$:} Vertical = intuitive; Horizontal = \textbf{OPPOSITE} ($\times\frac{1}{|b|}$, $+h$). Factor $b$ first!
+  \item \textbf{Remainder \& Factor Theorems:} Remainder of $P(x)\div(x-c)$ is $P(c)$; factor $\iff P(c)=0$.
+  \item \textbf{Complex (HL):} $i^2=-1$ (cycle of 4);\; $|a+bi|=\sqrt{a^2+b^2}$;\; real coeffs $\implies$ conjugate roots come in pairs.
+  \item \textbf{Induction (HL) \& Relations:} Base $\to$ \textbf{``Assume''} $P(k)$ $\to$ Prove $P(k+1)$ $\to$ Formal conclusion. Relations MUST use \texttt{\{ \}} \textit{(Mr.\ Pablo)}.
+\end{enumerate}
+\end{trapbox}
+
+\begin{tcolorbox}[colback=SoftBg, colframe=Navy, title={\textbf{STEP 4: Top 8 Mark-Killer Traps to Dodge}}, top=4pt, bottom=4pt]
+\footnotesize
+\textbf{(1)} Never premature-round mid-problem (store in GDC \texttt{STO$\to$A}; final = \textbf{3 sf} unless told 2 d.p.\ / nearest int / nearest thousand).\;
+\textbf{(2)} Dividing by $\ln(r)$ when $0<r<1$ \textbf{flips the inequality} ($\ln r<0$).\;
+\textbf{(3)} Write \texttt{x = 4} (not \texttt{4}) for asymptotes \& axes.\;
+\textbf{(4)} Check domain bounds (reject $t>70$ or non-integer $n$).\;
+\textbf{(5)} Subtract building half-width (Q6).\;
+\textbf{(6)} Never plug a ``Show that'' answer into its own proof.\;
+\textbf{(7)} Use \texttt{\{ \}} for relations.\;
+\textbf{(8)} Always write the equation entered into the GDC before the final answer!
+\end{tcolorbox}
+
+% ============================================================
+% PART 2: COGNITIVE SCIENCE 7/7 OPERATING SYSTEM
+% ============================================================
+\newpage
+\section{The Cognitive Science 7/7 Operating System}
+
+Most students miss a 7/7 not from lack of ability, but from two measurable bottlenecks: \textbf{working-memory hijacking} under math anxiety and \textbf{slow cue-to-formula discrimination} when switching topics mid-exam.
+
+\subsection{The T-Minus Pre-Exam Protocol}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Window} & \textbf{Protocol} & \textbf{Mechanism \& Exact Execution} \\
+\midrule
+T $-$ 10 min & Expressive Worry Dump \textit{(Park et al., 2014)} & High-stakes anxiety consumes the central executive of working memory. Writing down test worries for 2--5 min offloads intrusive thoughts onto paper, restoring problem-solving bandwidth. \\
+T $-$ 5 min & Arousal Reappraisal \textit{(Jamieson et al., 2010)} & Physiological arousal is identical in fear and excitement. Reframing a racing heart as \emph{challenge fuel} prevents threat-driven working-memory collapse. \\
+T $-$ 2 min & 2$\times$ Physiological Sigh \textit{(Balban et al., 2023)} & Double nasal inhale + extended slow exhale rapidly stimulates the vagus nerve and lowers acute autonomic arousal in under 30 seconds. \\
+T $-$ 60 sec & Non-Booklet Mental Anchor & Zero cognitive load should be spent recalling printed booklet formulas. Prime \emph{only} the 12 Non-Booklet Must-Knows, then close all notes. \\
+5-Min Reading & IB Triage \& Chain Scan & Apply \textbf{Interleaved Discrimination} \textit{(Taylor \& Rohrer, 2010)}: flag ``Write down'' freebies, circle ``Hence'' chains, check GDC mode (RAD/DEG), and underline rounding overrides. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{IB Command Term Decoder \& Mark-Scheme Precision}
+\begin{itemize}
+  \item \textbf{Write down:} Zero working required. Readable directly from stem, graph, or previous part. Spend $<20$ seconds.
+  \item \textbf{Find / Calculate / Determine:} Requires visible setup (\textbf{M1}) before the GDC result (\textbf{A1}). Unsupported numerical answers on 3+ mark items risk losing method marks.
+  \item \textbf{Show that:} The final expression is \emph{given}. Never substitute it into your proof; work strictly forward from known definitions. Even if you cannot prove part (a), \textbf{always use the printed result in part (b)}.
+  \item \textbf{Hence:} You \emph{must} use the previous part's result. \textbf{Hence or otherwise:} Previous part is fastest, though any valid method scores full marks.
+  \item \textbf{3-SF \& Exact-Value Shield:} Default IB accuracy is \textbf{exact} (fractions, surds, $\pi$) or \textbf{3 significant figures}. Never round intermediate steps---store full precision in GDC (\texttt{STO $\to$ A}). Always obey explicit overrides (e.g., 2 d.p.\ for currency, nearest integer, nearest thousand).
+\end{itemize}
+
+\begin{gdcbox}[Paper 2 GDC Speed Protocols (Maximum Speed, Zero Algebra Drift)]
+\begin{enumerate}
+  \item \textbf{Instant Equation Solver:} Graph $Y_1 = \text{LHS}$ and $Y_2 = \text{RHS}$, set \texttt{Window} to the question's domain (e.g., $0\le t\le 70$), and press \textbf{Intersect}. Write the equation + ``from GDC'' for full M1 + A1.
+  \item \textbf{Instant Sequence Inequalities ($w_n > u_n$ or $S_n > 200$):} Enter $Y_1 = w(X)$, $Y_2 = u(X)$ and open \textbf{Table}. Scroll straight to the crossing integer $n$. Write down both $n-1$ and $n$ values as formal IB justification!
+  \item \textbf{Instant Finance:} Use \textbf{TVM Solver} (\texttt{PV} negative, \texttt{FV} positive, \texttt{P/Y = 1}, \texttt{C/Y = k}) or graph $FV(X)$.
+  \item \textbf{Instant Roots \& Vertices:} Use \texttt{PolySmlt2} / Polynomial Root Finder for quadratic/cubic roots, and \texttt{Graph $\to$ Max/Min} for vertices.
+\end{enumerate}
+\end{gdcbox}
+
+% ============================================================
+% PART 3: COMPLETE FORMULA BOOKLET GPS (SL & HL)
+% ============================================================
+\newpage
+\section{Official IB Formula Booklet GPS (SL \& HL v1.0)}
+
+Every formula below is mapped to its exact printed page and syllabus code in the official \textbf{Mathematics: analysis and approaches SL \& HL formula booklets (Version 1.0, \textcopyright\ IBO 2023)}.
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.1cm}}
+\toprule
+\textbf{Topic} & \textbf{Booklet} & \textbf{Exact Formula} & \textbf{Speed Move \& \#1 Trap} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Topic} & \textbf{Booklet} & \textbf{Exact Formula} & \textbf{Speed Move \& \#1 Trap} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Arithmetic $n$th term \& sum & SL/HL p.\ 2 \newline \texttt{1.2} &
+$u_n = u_1 + (n-1)d$ \newline
+$S_n = \frac{n}{2}(2u_1+(n-1)d) = \frac{n}{2}(u_1+u_n)$ &
+\textbf{Speed:} Use $\frac{n}{2}(u_1+u_n)$ if $u_n$ is already known. \newline
+\textbf{Trap:} Reject negative/non-integer $n$ when solving $S_n = k$. \\
+\midrule
+
+Geometric $n$th term \& finite sum & SL/HL p.\ 2 \newline \texttt{1.3} &
+$u_n = u_1 r^{n-1}$ \newline
+$S_n = \frac{u_1(r^n-1)}{r-1} = \frac{u_1(1-r^n)}{1-r},\; r\neq 1$ &
+\textbf{Speed:} $+2.5\%$ growth $\implies r = 1.025$. \newline
+\textbf{Trap:} $S_n$ uses $r^n$ (not $r^{n-1}$); check ``all positive'' for $\pm\sqrt{\cdot}$. \\
+\midrule
+
+Infinite geometric sum & SL/HL p.\ 2 \newline \texttt{1.8} &
+$S_\infty = \dfrac{u_1}{1-r},\quad |r|<1$ &
+\textbf{Speed:} Always write $|r|<1$ to claim the reason mark. \newline
+\textbf{Trap:} Negative $r=-0.6$ \emph{still converges}! \\
+\midrule
+
+Compound interest & SL/HL p.\ 2 \newline \texttt{1.4} &
+$FV = PV\left(1+\dfrac{r}{100k}\right)^{kn}$ &
+\textbf{Speed:} $k=1,2,4,12$ (annual, half-yr, qtr, month). \newline
+\textbf{Trap:} Interest earned $= FV - PV$, not $FV$! \\
+\midrule
+
+Exponents \& logarithms & SL/HL p.\ 2 \newline \texttt{1.5, 1.7} &
+$a^x=b \iff x=\log_a b$ \newline
+$\log_a x^m = m\log_a x$ \newline
+$\log_a x = \frac{\log_b x}{\log_b a}$ &
+\textbf{Speed:} Paper 2 GDC Intersect skips log-sign errors. \newline
+\textbf{Trap:} Dividing by $\ln(r)$ when $0<r<1$ \textbf{flips} the inequality! \\
+\midrule
+
+Binomial theorem ($n\in\mathbb{N}$) & SL/HL p.\ 2 \newline \texttt{1.9} &
+$(a+b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r$ \newline
+$\binom{n}{r} = \frac{n!}{r!(n-r)!}$ &
+\textbf{Speed:} Match $x$-power in $T_{r+1}$ first to solve for $r$. \newline
+\textbf{Trap:} Keep minus sign inside $b$, e.g.\ $(-2/x)^r$. \\
+\midrule
+
+Permutations \& Gen.\ Binomial (HL) & HL p.\ 3 \newline \texttt{1.10} &
+${}^n P_r = \frac{n!}{(n-r)!}$ \newline
+$(a+b)^n = a^n\left(1 + n\frac{b}{a} + \frac{n(n-1)}{2!}\left(\frac{b}{a}\right)^2 + \dots\right)$ &
+\textbf{Speed:} Factor $a^n$ out first so bracket starts with $1$. \newline
+\textbf{Trap:} Valid only for $\left|\frac{b}{a}\right|<1$. \\
+\midrule
+
+Complex, Polar \& De Moivre (HL) & HL p.\ 3 \newline \texttt{1.12--1.14} &
+$z = a+bi = r\cis\theta = re^{i\theta}$ \newline
+$[r\cis\theta]^n = r^n\cis(n\theta)$ &
+\textbf{Speed:} GDC \texttt{a+bi} mode checks arithmetic instantly. \newline
+\textbf{Trap:} Always sketch quadrant before computing $\arg(z)$! \\
+\midrule
+
+Straight lines \& gradient & SL/HL p.\ 3 \newline \texttt{2.1} &
+$y=mx+c$;\; $ax+by+d=0$ \newline
+$y-y_1 = m(x-x_1)$;\; $m=\frac{y_2-y_1}{x_2-x_1}$ &
+\textbf{Speed:} Start with point-slope $y-y_1=m(x-x_1)$. \newline
+\textbf{Trap:} Perpendicular $m_1 m_2 = -1$ is \emph{not} in booklet. \\
+\midrule
+
+Quadratic axis of symmetry & SL/HL p.\ 3 \newline \texttt{2.6} &
+$f(x)=ax^2+bx+c \implies x = -\dfrac{b}{2a}$ &
+\textbf{Speed:} If roots $p,q$ are known, $x=\frac{p+q}{2}$ is faster. \newline
+\textbf{Trap:} Must write equation \texttt{x = \dots}, not a bare number! \\
+\midrule
+
+Quadratic formula \& discriminant & SL/HL p.\ 3 \newline \texttt{2.7} &
+$x = \dfrac{-b\pm\sqrt{b^2-4ac}}{2a},\; a\neq 0$ \newline
+$\Delta = b^2 - 4ac$ &
+\textbf{Speed:} $\Delta>0$ (2 distinct), $\Delta=0$ (equal/tangent), $\Delta<0$ (none). \newline
+\textbf{Trap:} If $a=m$, ``2 distinct roots'' requires \textbf{$m\neq 0$} too! \\
+\midrule
+
+Sum \& product of roots (HL) & HL p.\ 3 \newline \texttt{2.12} &
+$\text{Sum} = -\dfrac{a_{n-1}}{a_n}$;\; $\text{Prod} = \dfrac{(-1)^n a_0}{a_n}$ &
+\textbf{Speed:} Check missing powers ($a_{n-1}=0 \implies \text{Sum}=0$). \newline
+\textbf{Trap:} Sign $(-1)^n$ is negative for cubics, positive for quartics. \\
+\end{longtable}
+}
+
+\subsection{HL Proof by Mathematical Induction — Mandatory 4-Step Template}
+\begin{gpsbox}{Guaranteed Structure Marks (Mr.\ Pablo \& IB Examiner Standard)}
+\begin{enumerate}
+  \item \textbf{Base Case:} State proposition $P(n)$ and verify $P(1)$ (or $P(n_0)$) directly: $\text{LHS} = \text{RHS}$.
+  \item \textbf{Inductive Hypothesis:} Write explicitly: \emph{``\textbf{Assume} $P(k)$ is true for some $k\in\mathbb{Z}^+$''} (write out the equation for $n=k$).
+  \item \textbf{Inductive Step:} Prove $P(k+1)$ by substituting the assumption $P(k)$ into the LHS of $P(k+1)$ and simplifying cleanly to the RHS of $P(k+1)$.
+  \item \textbf{Formal Conclusion:} \emph{``Since $P(1)$ is true, and $P(k)$ true $\implies P(k+1)$ true, by mathematical induction $P(n)$ is true for all $n\in\mathbb{Z}^+$.''}
+\end{enumerate}
+\end{gpsbox}
+
+% ============================================================
+% PART 4: COMPLETE WORKED SOLUTIONS — PAPER 2 (Q1–Q20)
+% ============================================================
+\newpage
+\section{Complete Step-by-Step Solutions: Exam Style SL Paper 2 (Q1--Q20)}
+\textit{Every numerical answer below has been independently verified in Python to full floating-point precision, with exact values and IB 3-sf / requested rounding.}
+
+% --- Q1 ---
+\begin{qbox}{Question 1 --- Rational Function \& Inverse}{NOT IN BOOKLET (Vault \#3, \#4)}
+\textbf{Stem:} $g(x) = \dfrac{3x+1}{5-x}$ for $x\neq 5$.
+\begin{enumerate}[label=\textbf{\alph*)}, widest=\textbf{a(iii)}, leftmargin=*]
+  \item[\textbf{a(i)}] \textbf{Vertical asymptote:} Set denominator $=0$: $5-x=0 \implies \mathbf{x=5}$.
+  \item[\textbf{a(ii)}] \textbf{Horizontal asymptote:} Rewrite as $\frac{3x+1}{-x+5}$. Leading ratio $\frac{3}{-1} \implies \mathbf{y=-3}$.
+  \item[\textbf{a(iii)}] \textbf{$x$-intercept:} Set numerator $=0$: $3x+1=0 \implies \mathbf{x=-\dfrac{1}{3}}$ (or $\left(-\frac{1}{3},0\right)$).
+  \item[\textbf{b)}] \textbf{Find $g^{-1}(-2.2)$:} Do \emph{not} invert $g(x)$! Solve $g(x) = -2.2$:
+  \[
+    \frac{3x+1}{5-x} = -2.2 \implies 3x+1 = -2.2(5-x) = -11 + 2.2x \implies 0.8x = -12 \implies \mathbf{x = -15}.
+  \]
+\end{enumerate}
+\textbf{\color{Emerald}GDC Check:} Graph $Y_1=(3x+1)/(5-x)$, $Y_2=-2.2 \to$ Intersect at $x=-15$. \quad
+\textbf{\color{Crimson}Trap:} Write equations (\texttt{x = 5}, \texttt{y = -3}), not bare numbers; watch $-x$ in the denominator!
+\end{qbox}
+
+% --- Q2 ---
+\begin{qbox}{Question 2 --- Exponential Cold Spread Model}{SL/HL p.\ 2 | 1.5, 1.7}
+\textbf{Stem:} $N = 3\times(2.05)^{0.8t}$, where $t$ is time in days since the first student was infected.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Initial infected ($t=0$):} $N(0) = 3\times(2.05)^0 = \mathbf{3}$. \textit{(``Write down'' --- $<10$ s.)}
+  \item \textbf{After $t=9$ days:} $N(9) = 3\times(2.05)^{0.8\times 9} = 3\times(2.05)^{7.2} \approx 526.925 \implies \mathbf{527\text{ students}}$ (3 sf).
+  \item \textbf{Time for $2000$ students:}
+  \[
+    3\times(2.05)^{0.8t} = 2000 \implies (2.05)^{0.8t} = \frac{2000}{3} \implies t = \frac{\ln(2000/3)}{0.8\ln(2.05)} \approx 11.3227 \approx \mathbf{11.3\text{ days}}\text{ (3 sf)}.
+  \]
+\end{enumerate}
+\textbf{\color{Emerald}GDC Hack:} Graph $Y_1 = 3(2.05)^{0.8X}$ and $Y_2 = 2000 \to$ Intersect at $X = 11.32$.
+\end{qbox}
+
+% --- Q3 ---
+\begin{qbox}{Question 3 --- Mobile Battery Charge Quadratic}{SL/HL p.\ 3 | 2.7}
+\textbf{Stem:} $Q(t) = 0.005t^2 - 0.735t + 30$ for $0\le t\le 70$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Fully charged ($t=0$):} $Q(0) = \mathbf{30\text{ mC}}$.
+  \item \textbf{After 10 hours:} $Q(10) = 0.005(100) - 0.735(10) + 30 = 0.5 - 7.35 + 30 = \mathbf{23.15\text{ mC}}$ (3 sf: $23.2\text{ mC}$).
+  \item \textbf{Day phone fails to turn on ($Q(t)<5$, charged Sunday 2 p.m.):}
+  \[
+    0.005t^2 - 0.735t + 30 = 5 \implies 0.005t^2 - 0.735t + 25 = 0.
+  \]
+  From GDC (\texttt{PolySmlt2}): $t \approx 53.4438\text{ h}$ or $t \approx 93.5562\text{ h}$. Since $0\le t\le 70$, reject $93.56$.\\
+  Counting from Sunday 2:00 p.m.: $+24\text{ h}\to$ Mon 2:00 p.m., $+48\text{ h}\to$ Tue 2:00 p.m., $+53.44\text{ h}\to$ Tue $\sim$7:27 p.m.\ $\implies$ \textbf{Tuesday}.
+\end{enumerate}
+\textbf{\color{Crimson}Trap:} You \emph{must} reject $t=93.56$ because it lies outside the model's domain $0\le t\le 70$.
+\end{qbox}
+
+% --- Q4 ---
+\begin{qbox}{Question 4 --- Factored Quadratic, Symmetry \& Range}{SL/HL p.\ 3 | 2.6 + Vault \#7}
+\textbf{Stem:} $g(x) = ax(x-p)$ where $a,p\in\mathbb{Z}^+$. Intersects $x$-axis at $(8,0)$ and passes through $(-1,18)$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Value of $p$:} Roots are $x=0$ and $x=p \implies \mathbf{p=8}$.
+  \item \textbf{Value of $a$:} $g(-1) = a(-1)(-1-8) = 9a = 18 \implies \mathbf{a=2}$.
+  \item \textbf{Axis of symmetry:} Midpoint of $0$ and $8$: $\mathbf{x=4}$. \textit{(Must write equation \texttt{x = 4}!)}
+  \item \textbf{Hence, range of $g$:} Since $a=2>0$ (opens upward), minimum is at $x=4$: $g(4)=2(4)(-4)=-32 \implies \mathbf{y\ge -32}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q5 ---
+\begin{qbox}{Question 5 --- Geometric Sequence in $m$, Convergence \& AP Link}{SL/HL p.\ 2 | 1.2, 1.3, 1.8}
+\textbf{Stem:} $2m-5,\; m+5,\; 6m+3$ are the first three terms of a geometric sequence.
+\begin{enumerate}[label=\textbf{\alph*)}, widest=\textbf{d(ii)}, leftmargin=*]
+  \item \textbf{Show that $11m^2 = 34m + 40$:}
+  \begin{align*}
+    \frac{m+5}{2m-5} = \frac{6m+3}{m+5} &\implies (m+5)^2 = (2m-5)(6m+3) \\
+    m^2 + 10m + 25 &= 12m^2 - 24m - 15 \implies 11m^2 - 34m - 40 = 0 \implies \mathbf{11m^2 = 34m + 40}.
+  \end{align*}
+  \item \textbf{Two values of $m$:} Factor $(m-4)(11m+10)=0$ (or \texttt{PolySmlt2}) $\implies \mathbf{m=4}$ or $\mathbf{m=-\dfrac{10}{11}}$.
+  \item \textbf{Common ratios:} For $m=4$: $3,9,27 \implies \mathbf{r=3}$. For $m=-\frac{10}{11}$: $-\frac{75}{11}, \frac{45}{11}, -\frac{27}{11} \implies \mathbf{r=-\dfrac{3}{5}=-0.6}$.
+  \item[\textbf{d(i)}] \textbf{Convergence/Divergence:} $r=-\frac{3}{5}$ \textbf{converges} because $|r|=0.6<1$; $r=3$ \textbf{diverges} because $|r|=3\ge 1$.
+  \item[\textbf{d(ii)}] \textbf{Sum to infinity:} $S_\infty = \dfrac{-75/11}{1-(-3/5)} = \dfrac{-75/11}{8/5} = \mathbf{-\dfrac{375}{88}} \approx \mathbf{-4.26}$ (3 sf).
+  \item[\textbf{e)}] \textbf{AP link:} Divergent terms $3,9,27$ are $a_1, a_2, a_n$ of an AP ($d=6$): $3+6(n-1)=27 \implies \mathbf{n=5}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q6 with TIKZ DIAGRAM ---
+\begin{qbox}{Question 6 --- Projectile from Rooftop (Geometry Trap!)}{SL/HL p.\ 3 | 2.6, 2.7}
+\textbf{Stem:} Building is $10\text{ m}$ wide; ball starts from middle of rooftop along $y = -0.04x^2 + 0.6x + 10$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+  % Axes
+  \draw[-{Latex}, thick] (-9,0) -- (30,0) node[right] {$x$ (m)};
+  \draw[-{Latex}, thick] (0,-1) -- (0,16) node[above] {$y$ (m)};
+  % Building (-5 to 5, height 10)
+  \fill[Navy!12] (-5,0) rectangle (5,10);
+  \draw[Navy, thick] (-5,0) rectangle (5,10);
+  \node[Navy, font=\scriptsize] at (0,5) {Building};
+  \draw[<->, Crimson, thick] (-5,-2.2) -- (5,-2.2) node[midway, below, font=\scriptsize] {$10\text{ m}$};
+  % Parabola y = -0.04x^2 + 0.6x + 10 from x=0 to x=25
+  \draw[SlateBlue, very thick, domain=0:25, samples=60] plot (\x, {-0.04*\x*\x + 0.6*\x + 10});
+  % Key points
+  \fill[SlateBlue] (0,10) circle (7pt) node[above left, font=\scriptsize] {$(0,10)$};
+  \fill[Emerald] (7.5,12.25) circle (7pt) node[above, font=\scriptsize] {Max $(7.5, 12.25)$};
+  \fill[Crimson] (25,0) circle (7pt) node[above right, font=\scriptsize] {$(25,0)$};
+  % Distance from building
+  \draw[<->, Emerald, very thick] (5,-2.2) -- (25,-2.2) node[midway, below, font=\scriptsize] {\textbf{Distance from building $= 25 - 5 = 20\text{ m}$}};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Height of building:} At $x=0$, $y(0) = \mathbf{10\text{ m}}$.
+  \item \textbf{Distance away from building at ground ($y=0$):}
+  \[
+    -0.04x^2 + 0.6x + 10 = 0 \implies x^2 - 15x - 250 = 0 \implies (x-25)(x+10)=0 \implies x = 25\text{ m}.
+  \]
+  Because the $10\text{ m}$ wide building is centered on the $y$-axis, its right edge is at $x=5\text{ m}$: $\text{Distance} = 25 - 5 = \mathbf{20\text{ m}}$.
+  \item \textbf{Maximum height:} $x_v = -\dfrac{0.6}{2(-0.04)} = 7.5\text{ m} \implies y_{\max} = -0.04(7.5)^2 + 0.6(7.5) + 10 = \mathbf{12.25\text{ m}}$.
+\end{enumerate}
+\textbf{\color{Crimson}Trap:} Answering $25\text{ m}$ in (b) is the \#1 error---always subtract the building's half-width ($5\text{ m}$)!
+\end{qbox}
+
+% --- Q7 with TIKZ DIAGRAM ---
+\begin{qbox}{Question 7 --- Composite Function Domain, Sketch \& Range}{NOT IN BOOKLET (Vault \#5, \#6)}
+\textbf{Stem:} $f(x)=\sqrt{2x-4}$ and $g(x)=x^2-3x-8$. Domain of $f\circ g$ excludes $a < x < b$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Find $a$ and $b$:}
+  \[
+    (f\circ g)(x) = \sqrt{2(x^2-3x-8)-4} = \sqrt{2x^2-6x-20} = \sqrt{2(x-5)(x+2)}.
+  \]
+  Require $2(x-5)(x+2)\ge 0 \implies x\le -2$ or $x\ge 5$. Excluded interval: $-2<x<5 \implies \mathbf{a=-2,\; b=5}$.
+  \item \textbf{Sketch of $f\circ g$:}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.36]
+    \fill[Crimson!10] (-2,0) rectangle (5,6);
+    \draw[-{Latex}, thick] (-6.5,0) -- (9.5,0) node[right] {$x$};
+    \draw[-{Latex}, thick] (0,-0.8) -- (0,6.5) node[above] {$y$};
+    \node[Crimson, font=\scriptsize, align=center] at (1.5,3) {Excluded gap\\$-2 < x < 5$};
+    \draw[SlateBlue, very thick, domain=-5.2:-2, samples=40] plot (\x, {0.65*sqrt(2*(\x-5)*(\x+2))});
+    \draw[SlateBlue, very thick, domain=5:8.2, samples=40] plot (\x, {0.65*sqrt(2*(\x-5)*(\x+2))});
+    \fill[SlateBlue] (-2,0) circle (5pt) node[below, font=\scriptsize] {$(-2,0)$};
+    \fill[SlateBlue] (5,0) circle (5pt) node[below, font=\scriptsize] {$(5,0)$};
+  \end{tikzpicture}
+  \end{center}
+  \item \textbf{Range of $f\circ g$:} $\mathbf{y\ge 0}$ (or $[0,\infty)$).
+\end{enumerate}
+\end{qbox}
+
+% --- Q8 ---
+\begin{qbox}{Question 8 --- Geometric Sequence: $S_\infty = 4u_2$}{SL/HL p.\ 2 | 1.3, 1.8}
+\textbf{Stem:} First term $a\neq 0$, common ratio $r$, with $S_\infty = 4u_2$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Calculate $r$:}
+  \[
+    \frac{a}{1-r} = 4ar \xrightarrow{\div a} 1 = 4r(1-r) \implies 4r^2 - 4r + 1 = 0 \implies (2r-1)^2 = 0 \implies \mathbf{r = \frac{1}{2} = 0.5}.
+  \]
+  \item \textbf{Given $a=32$, calculate $S_8$:}
+  \[
+    S_8 = \frac{32(1 - 0.5^8)}{1 - 0.5} = 64\left(1 - \frac{1}{256}\right) = \frac{255}{4} = \mathbf{63.75}\quad (\text{3 sf: } 63.8).
+  \]
+\end{enumerate}
+\end{qbox}
+
+% --- Q9 ---
+\begin{qbox}{Question 9 --- Recovering an AP from $S_n = 2n^2 + 4n$}{SL/HL p.\ 2 | 1.2 + Vault \#1}
+\textbf{Stem:} $S_n = 2n^2 + 4n$.
+\begin{itemize}
+  \item \textbf{a(i)} $S_1 = 2(1)^2 + 4(1) = \mathbf{6}$. \qquad \textbf{a(ii)} $S_2 = 2(2)^2 + 4(2) = \mathbf{16}$.
+  \item \textbf{b)} $u_2 = S_2 - S_1 = 16 - 6 = \mathbf{10}$. \qquad \textbf{c)} Since $u_1=S_1=6$, $d = u_2 - u_1 = 10 - 6 = \mathbf{4}$.
+  \item \textbf{d)} $u_{15} = 6 + 14(4) = \mathbf{62}$.
+  \item \textbf{e)} $u_n = 6 + 4(n-1) = 4n+2 > 100 \implies 4n > 98 \implies n > 24.5 \implies \mathbf{n=25}$.
+  \item \textbf{f)} $2n^2 + 4n = 1920 \implies n^2 + 2n - 960 = 0 \implies (n+32)(n-30)=0 \implies \mathbf{n=30}$ ($n\in\mathbb{Z}^+$).
+\end{itemize}
+\end{qbox}
+
+% --- Q10 ---
+\begin{qbox}{Question 10 --- Comparing Three Investment Options}{SL/HL p.\ 2 | 1.4}
+\textbf{Stem:} Principal $\$1000$. Opt 1: $\$15$/yr; Opt 2: $2\%$ p.a.\ annually; Opt 3: $1.6\%$ p.a.\ monthly.
+\begin{itemize}
+  \item \textbf{a(i)} Option 1 (5 yrs): $1000 + 5(15) = \mathbf{\$1075}$.
+  \item \textbf{a(ii)} Option 2 (5 yrs): $1000(1.02)^5 = \mathbf{\$1104.08}$ (2 d.p.; 3 sf: $\$1100$).
+  \item \textbf{a(iii)} Option 3 (5 yrs): $1000\left(1+\dfrac{1.6}{1200}\right)^{60} = \mathbf{\$1083.23}$ (2 d.p.; 3 sf: $\$1080$).
+  \item \textbf{b)} Split $\$400$ in Opt 2 + $\$600$ in Opt 3 to earn at least target interest $I$ \textit{(amount cropped in screenshot)}:
+  \[
+    \text{Interest}(n) = 400(1.02)^n + 600\left(1+\frac{1.6}{1200}\right)^{12n} - 1000 \ge I.
+  \]
+  \textbf{\color{Emerald}GDC Hack:} Enter $\text{Interest}(X)$ in $Y_1$ and use \textbf{Table} to read the first integer $X$ with $Y_1 \ge I$.
+\end{itemize}
+\end{qbox}
+
+% --- Q11 ---
+\begin{qbox}{Question 11 --- Geometric Sequence from $u_4$ and $u_5$}{SL/HL p.\ 2 | 1.3}
+\textbf{Stem:} $u_4 = 25.92$, $u_5 = 15\text{[digits cropped in screenshot]}$.
+\begin{itemize}
+  \item \textbf{Exact Method:} \textbf{a)} $r = \dfrac{u_5}{u_4}$;\quad \textbf{b)} $u_1 = \dfrac{u_4}{r^3}$;\quad \textbf{c)} $S_{20} = \dfrac{u_1(1-r^{20})}{1-r}$ (nearest integer).
+  \item \textit{Illustrative check (if $u_5 = 15.552$):} $r = \mathbf{0.6}$,\; $u_1 = \mathbf{120}$,\; $S_{20} \approx 299.989 \to \mathbf{300}$.
+\end{itemize}
+\end{qbox}
+
+% --- Q12 ---
+\begin{qbox}{Question 12 --- Positive Geometric Sequence $10, x, 2.5, \dots$}{SL/HL p.\ 2 | 1.3, 1.5, 1.7}
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Common ratio:} $u_3 = u_1 r^2 \implies 2.5 = 10r^2 \implies r^2 = 0.25 \implies \mathbf{r = 0.5}$ (all terms positive).
+  \item \textbf{10th term:} $u_{10} = 10(0.5)^9 = \mathbf{\dfrac{5}{256}} \approx \mathbf{0.0195}$ (3 sf).
+  \item \textbf{First term $< 0.0001$:} $10(0.5)^{n-1} < 10^{-4} \implies (0.5)^{n-1} < 10^{-5}$. Dividing by $\ln(0.5)<0$ \textbf{flips the sign}:
+  \[
+    n - 1 > \frac{\ln(10^{-5})}{\ln(0.5)} \approx 16.61 \implies n > 17.61 \implies \mathbf{n = 18}, \quad \mathbf{u_{18} = 7.63\times 10^{-5}}.
+  \]
+\end{enumerate}
+\textbf{\color{Crimson}Trap:} State \emph{both} $n=18$ and $u_{18} = 7.63\times 10^{-5}$ so you get full credit regardless of phrasing!
+\end{qbox}
+
+% --- Q13 ---
+\begin{qbox}{Question 13 --- Bank Loan Compounded Half-Yearly}{SL/HL p.\ 2 | 1.4}
+\textbf{Stem:} $PV = \$50\,000$, $r = 5\%$ p.a., compounded half-yearly ($k=2$), for $n=5$ years.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Number of interest charges:} $kn = 2\times 5 = \mathbf{10\text{ times}}$.
+  \item \textbf{Amount owed in 5 years:} $FV = 50\,000(1.025)^{10} \approx \$64\,004.23 \implies \mathbf{\$64\,000}$ \textit{(nearest thousand!)}.
+  \item \textbf{Years until value exceeds $\$70\,000$:} $50\,000(1.025)^{2n} > 70\,000 \implies n > \dfrac{\ln(1.4)}{2\ln(1.025)} \approx 6.813$.\\
+  At $6.5$ yrs ($13$ periods): $\$68\,925.54$; at $7$ yrs ($14$ periods): $\$70\,648.68 > \$70\,000 \implies \mathbf{7\text{ years}}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q14 ---
+\begin{qbox}{Question 14 --- Zoe's Annual Salary Growth (2 d.p.)}{SL/HL p.\ 2 | 1.3}
+\textbf{Stem:} Year 1 salary \euro$20\,000$, increases $2.5\%$ each year ($r=1.025$). \textbf{Give all answers to 2 d.p.}
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{4th year salary:} $u_4 = 20\,000(1.025)^3 = \mathbf{\text{\euro}21\,537.81}$.
+  \item \textbf{Total earned in first 10 years:} $S_{10} = \dfrac{20\,000(1.025^{10}-1)}{1.025-1} = \mathbf{\text{\euro}224\,067.64}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q15 ---
+\begin{qbox}{Question 15 --- Arithmetic Sequence $0.5, 1.8, 3.1, \dots$}{SL/HL p.\ 2 | 1.2}
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Common difference:} $d = 1.8 - 0.5 = \mathbf{1.3}$.
+  \item \textbf{30th term:} $u_{30} = 0.5 + 29(1.3) = \mathbf{38.2}$.
+  \item \textbf{Sum of first 30 terms:} $S_{30} = \dfrac{30}{2}(0.5 + 38.2) = 15(38.7) = \mathbf{580.5}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q16 ---
+\begin{qbox}{Question 16 --- Arithmetic vs.\ Geometric Race ($w_n > u_n$)}{SL/HL p.\ 2 | 1.2, 1.3}
+\textbf{Stem:} AP: $u_1=300, u_2=321, u_3=342$ ($d=21$). GP: $w_1=1, w_2=2, w_3=4$ ($r=2$).
+\begin{itemize}
+  \item \textbf{a(i)} $u_{15} = 300 + 14(21) = \mathbf{594}$. \qquad \textbf{a(ii)} $S_{20} = 10(600 + 19\cdot 21) = \mathbf{9990}$.
+  \item \textbf{b(i)} $w_{15} = 2^{14} = \mathbf{16\,384}$. \qquad \textbf{b(ii)} $S_{20} = \dfrac{1(2^{20}-1)}{2-1} = \mathbf{1\,048\,575}$.
+  \item \textbf{c) Smallest $n$ for $w_n > u_n$:} Using GDC \textbf{Table} ($Y_1=2^{X-1}$, $Y_2=300+21(X-1)$):\\
+  At $n=9$: $w_9 = 256 < u_9 = 468$. At $n=10$: $w_{10} = 512 > u_{10} = 489 \implies \mathbf{n=10}$.
+\end{itemize}
+\end{qbox}
+
+% --- Q17 ---
+\begin{qbox}{Question 17 --- Mixed Arithmetic-to-Geometric Bridge}{SL/HL p.\ 2 | 1.2, 1.3}
+\textbf{Stem:} AP has $u_3=40, u_5=80$. $u_3$ and $u_5$ are the 1st and 2nd terms of a GP.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Common difference:} $u_5 - u_3 = 2d = 40 \implies \mathbf{d = 20}$.
+  \item \textbf{First term:} $u_1 = u_3 - 2d = 40 - 40 = \mathbf{0}$.
+  \item \textbf{Sum of first 10 terms of GP ($g_1=40, r=2$):} $S_{10} = \dfrac{40(2^{10}-1)}{2-1} = 40(1023) = \mathbf{40\,920}$.
+\end{enumerate}
+\end{qbox}
+
+% --- Q18 ---
+\begin{qbox}{Question 18 --- Linear Term Formula \& Simultaneous AP}{SL/HL p.\ 2 | 1.2}
+\begin{itemize}
+  \item \textbf{a(i)} $a_n = 4n - 9 \implies a_7 = 4(7) - 9 = \mathbf{19}$.
+  \item \textbf{a(ii)} $4n - 9 > 300 \implies 4n > 309 \implies n > 77.25 \implies \mathbf{n = 78}$.
+  \item \textbf{a(iii)} $b_2 = 7, b_5 = 1 \implies 3d = 1 - 7 = -6 \implies \mathbf{d = -2}$, and $b_1 = b_2 - d = 7 - (-2) = \mathbf{9}$.
+\end{itemize}
+\end{qbox}
+
+% --- Q19 ---
+\begin{qbox}{Question 19 --- Running Race Training Program}{SL/HL p.\ 2 | 1.2}
+\textbf{Stem:} Week 1: $5\text{ km}$, $+0.4\text{ km/week}$, $16$ weeks.
+\begin{itemize}
+  \item \textbf{a)} $a_n = 5 + 0.4(n-1) = \mathbf{0.4n + 4.6}$.
+  \item \textbf{b(i)} Week 16: $a_{16} = 0.4(16) + 4.6 = \mathbf{11\text{ km}}$.
+  \item \textbf{b(ii)} Total in 16 weeks: $S_{16} = \dfrac{16}{2}(5 + 11) = \mathbf{128\text{ km}}$.
+  \item \textbf{b(iii)} Total exceeds $200\text{ km}$: $S_n = 0.2n^2 + 4.8n > 200$. From GDC \textbf{Table}: $S_{21} = 189 < 200$, $S_{22} = 202.4 > 200 \implies$ \textbf{Week 22}.
+\end{itemize}
+\end{qbox}
+
+% --- Q20 ---
+\begin{qbox}{Question 20 --- Decreasing Arithmetic Sequence ($d < 0$)}{SL/HL p.\ 2 | 1.2}
+\textbf{Stem:} $a_1 = 20,\; d = -3$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{4th term:} $a_4 = 20 + 3(-3) = \mathbf{11}$.
+  \item \textbf{Sum of first 4 terms:} $S_4 = \dfrac{4}{2}(20 + 11) = \mathbf{62}$.
+  \item \textbf{Find $n$ when $S_n = 55$:}
+  \[
+    \frac{n}{2}(40 - 3(n-1)) = 55 \implies n(43-3n) = 110 \implies 3n^2 - 43n + 110 = 0 \implies (n-11)(3n-10) = 0.
+  \]
+  Since $n\in\mathbb{Z}^+$, reject $n=\frac{10}{3} \implies \mathbf{n = 11}$.
+\end{enumerate}
+\end{qbox}
+
+\end{document}

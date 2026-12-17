@@ -1,0 +1,8 @@
+# LaTeX build logs & auxiliaries
+*.log
+*.aux
+*.out
+*.toc
+
+# Third-party formula booklets & Kognity question dumps (do not redistribute)
+NotebookLM_Source_Pack/
